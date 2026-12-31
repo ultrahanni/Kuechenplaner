@@ -2,8 +2,8 @@
  "service": "",
  "weeks": [
   {
-   "nr": 1,
-   "title": "Woche 1",
+   "nr": 202701,
+   "title": "KW 1",
    "duration": "Vorkochen in etwa 1,5 Stunden",
    "days": [
     {
@@ -434,7 +434,8 @@
     }
    ],
    "bringUrl": "https://ultrahanni.github.io/Kuechenplaner/woche-1.html",
-   "id": "woche-1"
+   "id": "woche-1",
+   "start": "2027-01-04"
   },
   {
    "id": "notfall",

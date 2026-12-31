@@ -57,6 +57,7 @@ button:disabled{opacity:.45;cursor:default}
 .empty{padding:60px 0;text-align:center}.empty p{max-width:52ch;margin:10px auto;color:var(--soft)}
 @media(max-width:960px){.days{grid-template-columns:repeat(3,minmax(0,1fr))}.cook{grid-template-columns:1fr;gap:20px}.list{display:flex;overflow-x:auto;gap:4px}.list button{flex:none;width:auto;display:flex;max-width:230px}.detail{grid-template-columns:1fr}}
 @media(max-width:520px){.days{grid-template-columns:repeat(2,minmax(0,1fr))}nav button{padding:12px 13px;font-size:16px}.do{font-size:19px}}
+.day b{display:flex;justify-content:space-between;align-items:baseline}.day i{font:600 16px Figtree,sans-serif}.day em{font-style:normal;font-weight:700;background:#2a1220;color:#fff;border-radius:8px;padding:2px 8px;align-self:flex-start;font-size:14px}.top strong{font-size:19px}
 .gb{font:inherit;background:none;padding:0;display:flex;width:100%;justify-content:space-between;align-items:center}.gb small{font:600 14px Figtree,sans-serif;color:var(--redtext)}
 .now{background:var(--lemon);color:#2a1220;border-radius:14px;padding:14px 18px;margin:0 0 18px;font-weight:600}
 .bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:18px}
@@ -113,17 +114,22 @@ const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const plus=(s,n)=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d+n)};
 const isDate=s=>/^\d{4}-\d\d-\d\d$/.test(s||'');
 /* Montag ist der erste Montag nach dem Kochtag */
-const monday=w=>{const c=cook[w.id];if(!isDate(c))return null;const d=plus(c,0).getDay();return iso(plus(c,((8-d)%7)||7))};
+const cookDay=w=>isDate(cook[w.id])?cook[w.id]:isDate(w.start)?iso(plus(w.start,-1)):'';
+/* Kalenderwoche nach ISO 8601: der Donnerstag entscheidet */
+const kw=mo=>{const th=plus(mo,3),j=new Date(th.getFullYear(),0,1);return 1+Math.floor(Math.round((th-j)/864e5)/7)};
+const range=(mo,n)=>{const a=plus(mo,0),b=plus(mo,n-1),y=a.getFullYear()!==b.getFullYear(),m=y||a.getMonth()!==b.getMonth(),f=(d,o)=>d.toLocaleDateString('de-DE',o);return f(a,m?{day:'numeric',month:'long',...(y&&{year:'numeric'})}:{day:'numeric'}).replace(/\.?$/,x=>m?x:'.')+' bis '+f(b,{day:'numeric',month:'long',year:'numeric'})};
+const label=w=>{const mo=monday(w),s=mo?'KW '+kw(mo)+', '+range(mo,w.days.length):'';return w.emergency?w.title+(s?' '+s:''):s||w.title};
+const monday=w=>{const c=cookDay(w);if(!isDate(c))return null;const d=plus(c,0).getDay();return iso(plus(c,((8-d)%7)||7))};
 const todo=d=>!/^Nichts zu tun/.test(d.before||'');
 const lunch=d=>/Prepmymeal/.test(d.store);
 function woche(w){
   const d=w.days[day]||w.days[0],mo=monday(w),today=iso(new Date()),ix=mo?w.days.findIndex((_,i)=>iso(plus(mo,i))===today):-1,mor=mo?w.days.findIndex((_,i)=>iso(plus(mo,i-1))===today):-1;
   const nx=mor>=0?w.days[mor]:null,R=rate[d.dish]||{},E=weeks.find(x=>x.emergency),N=weeks.find(x=>!x.emergency);
-  return `${nx&&todo(nx)?`<p class="now">Heute für morgen (${esc(nx.dish)}): ${esc(nx.before)}</p>`:''}<div class="days">${w.days.map((x,i)=>`<button class="day" id="day-${i}" data-day="${i}" aria-pressed="${x===d}" style="background-color:${hue.test(x.color)?x.color:'#eee'}"><b>${esc(x.day)}${i===ix?' · heute':''}</b>${box(x.box||[])}<span>${esc(x.dish)}</span><small>${esc(x.store)}</small></button>`).join('')}</div>
+  return `${nx&&todo(nx)?`<p class="now">Heute für morgen (${esc(nx.dish)}): ${esc(nx.before)}</p>`:''}<div class="days">${w.days.map((x,i)=>`<button class="day" id="day-${i}" data-day="${i}" aria-pressed="${x===d}" style="background-color:${hue.test(x.color)?x.color:'#eee'}"><b>${esc(x.day)}${mo?`<i>${plus(mo,i).getDate()}.${plus(mo,i).getMonth()+1}.</i>`:''}</b>${i===ix?'<em>Heute</em>':''}${box(x.box||[])}<span>${esc(x.dish)}</span><small>${esc(x.store)}</small></button>`).join('')}</div>
   <section class="detail"><h2>${esc(d.long||d.day)}: ${esc(d.dish)}</h2><div><h3>Am Vortag</h3><p>${esc(d.before)}</p></div><div><h3>Zum Essen</h3><p>${esc(d.serve)}</p></div>
   <div class="rate"><h3>Wie war’s?</h3>${['Wieder','Ändern','Nie wieder'].map((l,i)=>`<button id="rate-${i}" data-rate="${l}" aria-pressed="${R.v===l}">${l}</button>`).join('')}<input type="text" id="rate-note" maxlength="200" data-note="${esc(d.dish)}" value="${esc(R.n)}" placeholder="Notiz, zum Beispiel: weniger Curry" aria-label="Notiz zum Gericht"></div></section>
-  <div class="bar"><label>Kochtag <input type="date" id="cook-day" value="${esc(cook[w.id]||'')}"></label><button class="btn alt" id="ics" ${mo?'':'disabled'}>Erinnerungen in den Kalender</button><button class="btn alt" id="feedback" ${Object.keys(rate).length?'':'disabled'}>Bewertungen kopieren</button>${w.emergency?(N?`<button class="btn main" data-go="${esc(N.id)}" id="go-normal">Zurück zu ${esc(N.title)}</button>`:''):E?`<button class="btn main" data-go="${esc(E.id)}" id="go-short">Keine Zeit am Sonntag?</button>`:''}</div>
-  <p class="note" role="status" style="margin-top:10px">${esc(msg||(mo?'Der Plan läuft ab Montag, '+plus(mo,0).toLocaleDateString('de-DE',{day:'numeric',month:'long'})+'.':'Trag den Kochtag ein, dann zeigt die App jeden Tag, was für morgen zu tun ist.'))}</p>`;
+  <div class="bar"><label>Kochtag <input type="date" id="cook-day" value="${esc(cookDay(w))}"></label><button class="btn alt" id="ics" ${mo?'':'disabled'}>Erinnerungen in den Kalender</button><button class="btn alt" id="feedback" ${Object.keys(rate).length?'':'disabled'}>Bewertungen kopieren</button>${w.emergency?(N?`<button class="btn main" data-go="${esc(N.id)}" id="go-normal">Zurück zum normalen Plan</button>`:''):E?`<button class="btn main" data-go="${esc(E.id)}" id="go-short">Keine Zeit am Sonntag?</button>`:''}</div>
+  <p class="note" role="status" style="margin-top:10px">${esc(msg||(mo?'Kocht ihr an einem anderen Tag, ändere den Kochtag. Kalenderwoche und Daten rücken dann mit.':'Trag den Kochtag ein, dann zeigt die App jeden Tag, was für morgen zu tun ist.'))}</p>`;
 }
 function ics(w){
   const mo=monday(w),z=(d,h)=>iso(d).replace(/-/g,'')+'T'+h,q=s=>String(s).replace(/[\\;,]/g,c=>'\\'+c).replace(/\n/g,'\\n'),st=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
@@ -165,8 +171,8 @@ function kochen(w){
 function draw(){
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===view));
   const w=W(); if(!w)return;
-  $('#sub').textContent=w.title+(w.duration?', '+w.duration:'');
-  const sel=$('#week'); sel.hidden=weeks.filter(x=>!x.emergency).length<2; sel.innerHTML=weeks.filter(x=>!x.emergency||x.id===wid).map(x=>`<option value="${esc(x.id)}" ${x.id===wid?'selected':''}>${esc(x.title)}</option>`).join('');
+  $('#sub').innerHTML='<strong>'+esc(label(w))+'</strong>'+(w.duration?'<br>'+esc(w.duration):'');
+  const sel=$('#week'); sel.hidden=weeks.filter(x=>!x.emergency).length<2; sel.innerHTML=weeks.filter(x=>!x.emergency||x.id===wid).map(x=>`<option value="${esc(x.id)}" ${x.id===wid?'selected':''}>${esc(label(x))}</option>`).join('');
   const f=document.activeElement?.id;
   try{$('#view').innerHTML={woche,einkauf,kochen,vorrat}[view](w)}catch(e){empty('Dieser Plan ist unvollständig','Bitte Claude, die Woche noch einmal zu speichern.')}
   bringLinks();
@@ -205,7 +211,7 @@ document.addEventListener('click',e=>{
   if(b.dataset.v){view=b.dataset.v;msg='';ls.set('view',view);draw();return}
   if(b.dataset.stop){timers.splice(+b.dataset.stop,1);ls.set('timers',timers);tick();return}
   if(!w)return;
-  if(b.dataset.go){pick(b.dataset.go);day=0;msg='';draw();scrollTo(0,0)}
+  if(b.dataset.go){const c=cookDay(w),to=weeks.find(x=>x.id===b.dataset.go);if(to?.emergency&&c){cook[to.id]=c;ls.set('cook',cook)}pick(b.dataset.go);day=0;msg='';draw();scrollTo(0,0)}
   else if(b.dataset.rate){const n=(w.days[day]||w.days[0]).dish,o=rate[n]||{};rate[n]={...o,v:o.v===b.dataset.rate?'':b.dataset.rate};if(!rate[n].v&&!rate[n].n)delete rate[n];ls.set('rate',rate);draw()}
   else if(b.id==='feedback'){const x='Bewertungen Küchenplaner:\n'+Object.entries(rate).map(([k,o])=>'- '+k+': '+[o.v,o.n].filter(Boolean).join(', ')).join('\n');Promise.resolve().then(()=>navigator.clipboard.writeText(x)).then(()=>msg='Kopiert. Füge es bei Claude im Chat ein, dann fließt es in die nächste Woche ein.',()=>msg='Kopieren ist hier nicht möglich.').then(draw)}
   else if(b.id==='ics'){const u=URL.createObjectURL(new Blob([ics(w)],{type:'text/calendar'})),a=document.createElement('a');a.href=u;a.download='kuechenplaner.ics';a.click();setTimeout(()=>URL.revokeObjectURL(u),60000);msg='Öffne die geladene Datei, dann übernimmt dein Kalender die Termine.';draw()}
