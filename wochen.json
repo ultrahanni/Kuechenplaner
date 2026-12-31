@@ -435,6 +435,321 @@
    ],
    "bringUrl": "https://ultrahanni.github.io/Kuechenplaner/woche-1.html",
    "id": "woche-1"
+  },
+  {
+   "id": "notfall",
+   "nr": 0,
+   "emergency": true,
+   "title": "Kurzprogramm",
+   "duration": "Vorkochen in etwa 45 Minuten, dazu 3 Beutel Prepmymeal XL",
+   "days": [
+    {
+     "day": "Mo",
+     "long": "Montag",
+     "dish": "Blech-Hähnchen mit Süßkartoffel",
+     "store": "Kühlschrank",
+     "color": "#ffd966",
+     "box": [
+      "kartoffel",
+      "haehnchen",
+      "dip"
+     ],
+     "before": "Nichts zu tun.",
+     "serve": "Box ohne Joghurt durcherhitzen, bis sie dampft. Joghurt kalt dazugeben."
+    },
+    {
+     "day": "Di",
+     "long": "Dienstag",
+     "dish": "Linsen-Hack-Bolognese",
+     "store": "Kühlschrank",
+     "color": "#f59a83",
+     "box": [
+      "nudeln",
+      "tomate"
+     ],
+     "before": "Nichts zu tun.",
+     "serve": "Durcherhitzen, bis es dampft, dabei einmal umrühren."
+    },
+    {
+     "day": "Mi",
+     "long": "Mittwoch",
+     "dish": "Prepmymeal nach Wahl",
+     "store": "Prepmymeal XL",
+     "color": "#e9c98f",
+     "box": [
+      "reis",
+      "haehnchen"
+     ],
+     "before": "Beutel schon am Morgen des Vortags in den Kühlschrank legen, 1 kg braucht zum Auftauen lange. Abends auf zwei Boxen teilen.",
+     "serve": "Nach Packungsangabe erhitzen."
+    },
+    {
+     "day": "Do",
+     "long": "Donnerstag",
+     "dish": "Prepmymeal nach Wahl",
+     "store": "Prepmymeal XL",
+     "color": "#f3e3b8",
+     "box": [
+      "nudeln",
+      "rahm"
+     ],
+     "before": "Beutel schon am Morgen des Vortags in den Kühlschrank legen, 1 kg braucht zum Auftauen lange. Abends auf zwei Boxen teilen.",
+     "serve": "Nach Packungsangabe erhitzen."
+    },
+    {
+     "day": "Fr",
+     "long": "Freitag",
+     "dish": "Mildes Chili mit Brot",
+     "store": "Gefrierfach",
+     "color": "#e58a6d",
+     "box": [
+      "chili"
+     ],
+     "before": "Box am Vorabend aus dem Gefrierfach in den Kühlschrank stellen.",
+     "serve": "Durcherhitzen, bis es dampft. Brot dazu."
+    },
+    {
+     "day": "Sa",
+     "long": "Samstag",
+     "dish": "Prepmymeal nach Wahl",
+     "store": "Prepmymeal XL",
+     "color": "#e9c98f",
+     "box": [
+      "kartoffel",
+      "gemuese"
+     ],
+     "before": "Beutel schon am Morgen des Vortags in den Kühlschrank legen, 1 kg braucht zum Auftauen lange. Abends auf zwei Boxen teilen.",
+     "serve": "Nach Packungsangabe erhitzen."
+    }
+   ],
+   "shopping": [
+    {
+     "id": "1",
+     "group": "Fleisch",
+     "name": "Hähnchenbrust",
+     "amount": "350 g"
+    },
+    {
+     "id": "2",
+     "group": "Fleisch",
+     "name": "Rinderhack",
+     "amount": "400 g"
+    },
+    {
+     "id": "3",
+     "group": "Gemüse und Obst",
+     "name": "Süßkartoffeln",
+     "amount": "500 g"
+    },
+    {
+     "id": "4",
+     "group": "Gemüse und Obst",
+     "name": "Paprika",
+     "amount": "3 Stück"
+    },
+    {
+     "id": "5",
+     "group": "Gemüse und Obst",
+     "name": "Möhren",
+     "amount": "1 Stück"
+    },
+    {
+     "id": "6",
+     "group": "Gemüse und Obst",
+     "name": "Zwiebel, klein",
+     "amount": "1 Stück"
+    },
+    {
+     "id": "7",
+     "group": "Kühlregal",
+     "name": "Naturjoghurt",
+     "amount": "150 g"
+    },
+    {
+     "id": "8",
+     "group": "Vorrat",
+     "name": "Nudeln",
+     "amount": "200 g"
+    },
+    {
+     "id": "9",
+     "group": "Vorrat",
+     "name": "Rote Linsen",
+     "amount": "100 g"
+    },
+    {
+     "id": "10",
+     "group": "Vorrat",
+     "name": "Passierte Tomaten",
+     "amount": "700 g"
+    },
+    {
+     "id": "11",
+     "group": "Vorrat",
+     "name": "Kidneybohnen",
+     "amount": "1 Dose"
+    },
+    {
+     "id": "12",
+     "group": "Vorrat",
+     "name": "Mais",
+     "amount": "1 Dose"
+    },
+    {
+     "id": "13",
+     "group": "Vorrat",
+     "name": "Brot",
+     "amount": "1 Stück"
+    },
+    {
+     "id": "14",
+     "group": "Vielleicht noch da",
+     "name": "Gemüsebrühe",
+     "amount": "350 ml"
+    },
+    {
+     "id": "15",
+     "group": "Vielleicht noch da",
+     "name": "Öl",
+     "amount": "4 EL"
+    },
+    {
+     "id": "16",
+     "group": "Vielleicht noch da",
+     "name": "Paprika edelsüß",
+     "amount": "2 TL"
+    },
+    {
+     "id": "17",
+     "group": "Vielleicht noch da",
+     "name": "Oregano",
+     "amount": "1 TL"
+    },
+    {
+     "id": "18",
+     "group": "Vielleicht noch da",
+     "name": "Salz und Pfeffer",
+     "amount": ""
+    }
+   ],
+   "steps": [
+    {
+     "at": 0,
+     "where": "Arbeitsplatte",
+     "title": "Gemüse vorbereiten",
+     "use": [
+      "500 g Süßkartoffeln",
+      "3 Paprika",
+      "1 Möhre",
+      "1 kleine Zwiebel"
+     ],
+     "do": [
+      "Ofen auf 180 °C Umluft vorheizen.",
+      "Süßkartoffeln in 1,5 cm kleine Würfel schneiden, 2 Paprika in Stücke, die dritte in feine Würfel.",
+      "Zwiebel und Möhre fein reiben.",
+      "Süßkartoffeln und Paprikastücke auf dem Blech mit 2 EL Öl und ½ TL Salz mischen."
+     ],
+     "timer": 0,
+     "timerName": "",
+     "tip": ""
+    },
+    {
+     "at": 10,
+     "where": "Ofen",
+     "title": "Blech in den Ofen",
+     "use": [],
+     "do": [
+      "Blech auf die mittlere Schiene schieben.",
+      "Nach dem Timer kommt das Hähnchen dazu."
+     ],
+     "timer": 12,
+     "timerName": "Hähnchen aufs Blech",
+     "tip": ""
+    },
+    {
+     "at": 11,
+     "where": "Herd, großer Topf",
+     "title": "Hackbasis kochen",
+     "use": [
+      "400 g Hack",
+      "100 g rote Linsen",
+      "700 g passierte Tomaten",
+      "300 ml Brühe"
+     ],
+     "do": [
+      "Hack in 1 EL Öl krümelig braten, etwa 6 Minuten. Zwiebel und Möhre 3 Minuten mitbraten.",
+      "Linsen, Tomaten und Brühe dazu, aufkochen, Timer starten und köcheln lassen."
+     ],
+     "timer": 15,
+     "timerName": "Hackbasis",
+     "tip": ""
+    },
+    {
+     "at": 22,
+     "where": "Ofen",
+     "title": "Hähnchen dazulegen",
+     "use": [
+      "350 g Hähnchenbrust",
+      "1 TL Paprika edelsüß"
+     ],
+     "do": [
+      "Hähnchen in 3 cm große Stücke schneiden, mit 1 EL Öl, Paprikapulver und etwas Salz mischen.",
+      "Auf dem Blech verteilen und mitgaren.",
+      "Größtes Stück anschneiden: Es muss durchgehend weiß sein, mit Thermometer mindestens 74 °C."
+     ],
+     "timer": 18,
+     "timerName": "Blech",
+     "tip": "Brett, Messer und Hände nach dem rohen Fleisch heiß mit Spülmittel waschen."
+    },
+    {
+     "at": 25,
+     "where": "Herd, zweiter Topf",
+     "title": "Nudeln kochen",
+     "use": [
+      "200 g Nudeln"
+     ],
+     "do": [
+      "In Salzwasser 1 Minute kürzer kochen, als auf der Packung steht, und abgießen."
+     ],
+     "timer": 9,
+     "timerName": "Nudeln",
+     "tip": ""
+    },
+    {
+     "at": 36,
+     "where": "Herd",
+     "title": "Bolognese und Chili",
+     "use": [
+      "1 Dose Kidneybohnen",
+      "1 Dose Mais",
+      "Paprikawürfel"
+     ],
+     "do": [
+      "Die Hälfte der Hackbasis mit 1 TL Oregano zu den Nudeln geben und abschmecken.",
+      "Bohnen und Mais abspülen, mit Paprikawürfeln, 1 TL Paprika edelsüß und 50 ml Brühe zur anderen Hälfte geben und köcheln lassen."
+     ],
+     "timer": 7,
+     "timerName": "Chili",
+     "tip": ""
+    },
+    {
+     "at": 43,
+     "where": "Arbeitsplatte",
+     "title": "Boxen füllen und kühlen",
+     "use": [
+      "6 Boxen"
+     ],
+     "do": [
+      "Je 2 Boxen Blech-Hähnchen, Bolognese und Chili füllen. Joghurt mit Salz und Pfeffer extra abfüllen.",
+      "Offen abkühlen lassen, höchstens 30 Minuten.",
+      "Hähnchen und Bolognese in den Kühlschrank, Chili ins Gefrierfach."
+     ],
+     "timer": 30,
+     "timerName": "Boxen kalt stellen",
+     "tip": ""
+    }
+   ],
+   "bringUrl": "https://ultrahanni.github.io/Kuechenplaner/notfall.html"
   }
  ]
 }
