@@ -1,3 +1,5 @@
 # Küchenplaner
 
-Öffentliche Zutatenlisten, eine Seite pro Woche, damit die Bring-App sie einlesen kann.
+Wochenplan, Einkaufsliste und Kochanleitung als Web-App. Neue Wochen stehen in `wochen.json`.
+
+Schriften: Figtree und Gabarito (SIL Open Font License).

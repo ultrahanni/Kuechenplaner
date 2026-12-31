@@ -1,0 +1,440 @@
+{
+ "service": "",
+ "weeks": [
+  {
+   "nr": 1,
+   "title": "Woche 1",
+   "duration": "Vorkochen in etwa 1,5 Stunden",
+   "days": [
+    {
+     "day": "Mo",
+     "long": "Montag",
+     "dish": "Zitronen-Hähnchen mit Ofengemüse",
+     "store": "Kühlschrank",
+     "color": "#ffd966",
+     "box": [
+      "gemuese",
+      "haehnchen",
+      "reis"
+     ],
+     "before": "Nichts zu tun. Der Dip bleibt in einem eigenen kleinen Behälter.",
+     "serve": "Box ohne Dip durcherhitzen, bis sie dampft. Dip kalt dazugeben."
+    },
+    {
+     "day": "Di",
+     "long": "Dienstag",
+     "dish": "Linsen-Hack-Bolognese",
+     "store": "Kühlschrank",
+     "color": "#f59a83",
+     "box": [
+      "nudeln",
+      "tomate"
+     ],
+     "before": "Nichts zu tun.",
+     "serve": "Durcherhitzen, bis es dampft, dabei einmal umrühren. Parmesan passt gut dazu."
+    },
+    {
+     "day": "Mi",
+     "long": "Mittwoch",
+     "dish": "Bratkartoffeln mit Hähnchen",
+     "store": "Prepmymeal XL",
+     "color": "#e9c98f",
+     "box": [
+      "kartoffel",
+      "haehnchen"
+     ],
+     "before": "Beutel schon am Morgen des Vortags in den Kühlschrank legen, 1 kg braucht zum Auftauen lange. Abends auf zwei Boxen teilen.",
+     "serve": "Nach Packungsangabe erhitzen."
+    },
+    {
+     "day": "Do",
+     "long": "Donnerstag",
+     "dish": "Mildes Kokos-Curry mit Hähnchen",
+     "store": "Gefrierfach",
+     "color": "#ffc46b",
+     "box": [
+      "curry",
+      "reis"
+     ],
+     "before": "Box am Vorabend aus dem Gefrierfach in den Kühlschrank stellen.",
+     "serve": "Durcherhitzen, bis es dampft, dabei einmal umrühren."
+    },
+    {
+     "day": "Fr",
+     "long": "Freitag",
+     "dish": "Protein-Pasta mit Frischkäsesoße",
+     "store": "Prepmymeal XL",
+     "color": "#f3e3b8",
+     "box": [
+      "nudeln",
+      "rahm"
+     ],
+     "before": "Beutel schon am Morgen des Vortags in den Kühlschrank legen, 1 kg braucht zum Auftauen lange. Abends auf zwei Boxen teilen.",
+     "serve": "Nach Packungsangabe erhitzen."
+    },
+    {
+     "day": "Sa",
+     "long": "Samstag",
+     "dish": "Mildes Chili mit Reis",
+     "store": "Gefrierfach",
+     "color": "#e58a6d",
+     "box": [
+      "chili",
+      "reis"
+     ],
+     "before": "Box am Vorabend aus dem Gefrierfach in den Kühlschrank stellen.",
+     "serve": "Durcherhitzen, bis es dampft. Ein Klecks Joghurt macht es noch milder."
+    }
+   ],
+   "shopping": [
+    {
+     "id": "1",
+     "group": "Fleisch",
+     "name": "Hähnchenbrust",
+     "amount": "700 g"
+    },
+    {
+     "id": "2",
+     "group": "Fleisch",
+     "name": "Rinderhack",
+     "amount": "500 g"
+    },
+    {
+     "id": "3",
+     "group": "Gemüse und Obst",
+     "name": "Paprika",
+     "amount": "3 Stück"
+    },
+    {
+     "id": "4",
+     "group": "Gemüse und Obst",
+     "name": "Zucchini",
+     "amount": "2 Stück"
+    },
+    {
+     "id": "5",
+     "group": "Gemüse und Obst",
+     "name": "Möhren",
+     "amount": "4 Stück"
+    },
+    {
+     "id": "6",
+     "group": "Gemüse und Obst",
+     "name": "Zwiebel, klein",
+     "amount": "1 Stück"
+    },
+    {
+     "id": "7",
+     "group": "Gemüse und Obst",
+     "name": "Zitrone",
+     "amount": "1 Stück"
+    },
+    {
+     "id": "8",
+     "group": "Kühlregal",
+     "name": "Naturjoghurt",
+     "amount": "300 g"
+    },
+    {
+     "id": "9",
+     "group": "Vorrat",
+     "name": "Reis",
+     "amount": "400 g"
+    },
+    {
+     "id": "10",
+     "group": "Vorrat",
+     "name": "Nudeln",
+     "amount": "200 g"
+    },
+    {
+     "id": "11",
+     "group": "Vorrat",
+     "name": "Rote Linsen",
+     "amount": "150 g"
+    },
+    {
+     "id": "12",
+     "group": "Vorrat",
+     "name": "Passierte Tomaten",
+     "amount": "1 kg"
+    },
+    {
+     "id": "13",
+     "group": "Vorrat",
+     "name": "Kokosmilch",
+     "amount": "400 ml"
+    },
+    {
+     "id": "14",
+     "group": "Vorrat",
+     "name": "Kidneybohnen",
+     "amount": "1 Dose"
+    },
+    {
+     "id": "15",
+     "group": "Vorrat",
+     "name": "Mais",
+     "amount": "1 Dose"
+    },
+    {
+     "id": "16",
+     "group": "Vielleicht noch da",
+     "name": "Gemüsebrühe",
+     "amount": "500 ml"
+    },
+    {
+     "id": "17",
+     "group": "Vielleicht noch da",
+     "name": "Öl",
+     "amount": "5 EL"
+    },
+    {
+     "id": "18",
+     "group": "Vielleicht noch da",
+     "name": "Currypulver, mild",
+     "amount": "2 TL"
+    },
+    {
+     "id": "19",
+     "group": "Vielleicht noch da",
+     "name": "Paprika edelsüß",
+     "amount": "2 TL"
+    },
+    {
+     "id": "20",
+     "group": "Vielleicht noch da",
+     "name": "Geräuchertes Paprikapulver",
+     "amount": "½ TL"
+    },
+    {
+     "id": "21",
+     "group": "Vielleicht noch da",
+     "name": "Kreuzkümmel",
+     "amount": "½ TL"
+    },
+    {
+     "id": "22",
+     "group": "Vielleicht noch da",
+     "name": "Oregano",
+     "amount": "1 TL"
+    },
+    {
+     "id": "23",
+     "group": "Vielleicht noch da",
+     "name": "Salz und Pfeffer",
+     "amount": ""
+    }
+   ],
+   "steps": [
+    {
+     "at": 0,
+     "where": "Arbeitsplatte",
+     "title": "Alles bereitstellen",
+     "use": [
+      "8 Boxen",
+      "2 kleine Dip-Behälter",
+      "1 Blech",
+      "3 Töpfe",
+      "1 Pfanne"
+     ],
+     "do": [
+      "Ofen auf 180 °C Umluft vorheizen.",
+      "500 ml Gemüsebrühe anrühren.",
+      "Zwiebel und 2 Möhren fein reiben. So verkochen sie fast ganz."
+     ],
+     "timer": 0,
+     "timerName": "",
+     "tip": ""
+    },
+    {
+     "at": 8,
+     "where": "Arbeitsplatte",
+     "title": "Gemüse schneiden",
+     "use": [
+      "3 Paprika",
+      "2 Zucchini",
+      "2 Möhren"
+     ],
+     "do": [
+      "2 Paprika und die Zucchini in grobe Stücke schneiden, die Möhren in dünne Scheiben.",
+      "Alles auf dem Blech mit 2 EL Öl und ½ TL Salz mischen.",
+      "Die dritte Paprika fein würfeln und fürs Chili beiseitestellen."
+     ],
+     "timer": 0,
+     "timerName": "",
+     "tip": ""
+    },
+    {
+     "at": 18,
+     "where": "Ofen",
+     "title": "Gemüse in den Ofen",
+     "use": [],
+     "do": [
+      "Blech auf die mittlere Schiene schieben.",
+      "Nach der Hälfte der Zeit einmal wenden."
+     ],
+     "timer": 25,
+     "timerName": "Ofengemüse",
+     "tip": ""
+    },
+    {
+     "at": 20,
+     "where": "Herd, großer Topf",
+     "title": "Hackbasis kochen",
+     "use": [
+      "500 g Hack",
+      "150 g rote Linsen",
+      "1 kg passierte Tomaten",
+      "400 ml Brühe"
+     ],
+     "do": [
+      "Hack in 1 EL Öl krümelig braten, etwa 7 Minuten.",
+      "Geriebene Zwiebel und Möhren 5 Minuten mitbraten.",
+      "Linsen, Tomaten und Brühe dazugeben, aufkochen, dann den Timer starten.",
+      "Bei kleiner Hitze köcheln lassen und ab und zu umrühren."
+     ],
+     "timer": 25,
+     "timerName": "Hackbasis",
+     "tip": ""
+    },
+    {
+     "at": 33,
+     "where": "Airfryer",
+     "title": "Hähnchen garen",
+     "use": [
+      "700 g Hähnchenbrust",
+      "1 TL Paprika edelsüß"
+     ],
+     "do": [
+      "Hähnchen mit 1 EL Öl, Paprikapulver und ½ TL Salz einreiben.",
+      "Bei 180 °C garen, nach 8 Minuten wenden. Passt nicht alles nebeneinander, in zwei Runden garen.",
+      "Dickste Stelle anschneiden: Das Fleisch muss durchgehend weiß sein, der Saft klar. Mit Thermometer: mindestens 74 °C."
+     ],
+     "timer": 16,
+     "timerName": "Hähnchen",
+     "tip": "Brett, Messer und Hände nach dem rohen Fleisch heiß mit Spülmittel waschen."
+    },
+    {
+     "at": 48,
+     "where": "Herd, zweiter Topf",
+     "title": "Reis kochen",
+     "use": [
+      "400 g Reis",
+      "800 ml Wasser"
+     ],
+     "do": [
+      "Reis abspülen, mit Wasser und 1 TL Salz aufkochen.",
+      "Deckel drauf, kleinste Stufe, Timer starten.",
+      "Danach 5 Minuten ohne Hitze quellen lassen."
+     ],
+     "timer": 12,
+     "timerName": "Reis",
+     "tip": "Steht auf der Reispackung etwas anderes, gilt die Packung."
+    },
+    {
+     "at": 52,
+     "where": "Herd, dritter Topf",
+     "title": "Nudeln kochen",
+     "use": [
+      "200 g Nudeln"
+     ],
+     "do": [
+      "In Salzwasser 1 Minute kürzer kochen, als auf der Packung steht. Sie garen beim Aufwärmen nach.",
+      "Abgießen und im Topf lassen."
+     ],
+     "timer": 9,
+     "timerName": "Nudeln",
+     "tip": ""
+    },
+    {
+     "at": 60,
+     "where": "Herd",
+     "title": "Aus einer Basis zwei Gerichte",
+     "use": [
+      "1 Dose Kidneybohnen",
+      "1 Dose Mais",
+      "Paprikawürfel",
+      "100 ml Brühe"
+     ],
+     "do": [
+      "Die Hälfte der Hackbasis zu den Nudeln geben, mit 1 TL Oregano, Salz und Pfeffer abschmecken. Das ist die Bolognese.",
+      "Bohnen und Mais abspülen und mit Paprikawürfeln und Brühe zur anderen Hälfte geben.",
+      "1 TL Paprika edelsüß, ½ TL geräuchertes Paprikapulver und ½ TL Kreuzkümmel dazu, köcheln lassen. Das ist das Chili."
+     ],
+     "timer": 12,
+     "timerName": "Chili",
+     "tip": ""
+    },
+    {
+     "at": 66,
+     "where": "Arbeitsplatte",
+     "title": "Dip rühren",
+     "use": [
+      "300 g Joghurt",
+      "½ Zitrone"
+     ],
+     "do": [
+      "Joghurt mit Zitronensaft, Salz und Pfeffer verrühren.",
+      "In die zwei Dip-Behälter füllen und kalt stellen."
+     ],
+     "timer": 0,
+     "timerName": "",
+     "tip": ""
+    },
+    {
+     "at": 69,
+     "where": "Herd, Pfanne",
+     "title": "Kokos-Curry fertigstellen",
+     "use": [
+      "400 ml Kokosmilch",
+      "2 TL mildes Currypulver"
+     ],
+     "do": [
+      "Hähnchen in Streifen schneiden.",
+      "Currypulver in 1 EL Öl kurz anrösten, Kokosmilch angießen und köcheln lassen.",
+      "Die Hälfte vom Hähnchen und die Hälfte vom Ofengemüse unterheben.",
+      "Mit Salz und einem Spritzer Zitrone abschmecken."
+     ],
+     "timer": 5,
+     "timerName": "Curry",
+     "tip": ""
+    },
+    {
+     "at": 77,
+     "where": "Arbeitsplatte",
+     "title": "Boxen füllen",
+     "use": [
+      "8 Boxen"
+     ],
+     "do": [
+      "2 Boxen Montag: Hähnchen, Ofengemüse und ein Drittel vom Reis.",
+      "2 Boxen Dienstag: Bolognese mit Nudeln.",
+      "2 Boxen Donnerstag: Curry und ein Drittel vom Reis.",
+      "2 Boxen Samstag: Chili und ein Drittel vom Reis.",
+      "Donnerstag und Samstag beschriften."
+     ],
+     "timer": 0,
+     "timerName": "",
+     "tip": ""
+    },
+    {
+     "at": 85,
+     "where": "Kühlschrank und Gefrierfach",
+     "title": "Abkühlen und wegräumen",
+     "use": [],
+     "do": [
+      "Boxen offen abkühlen lassen, höchstens 30 Minuten.",
+      "Montag und Dienstag in den Kühlschrank.",
+      "Donnerstag und Samstag ins Gefrierfach."
+     ],
+     "timer": 30,
+     "timerName": "Boxen kalt stellen",
+     "tip": "Gekochter Reis verdirbt bei Zimmertemperatur schnell. Den Timer deshalb nicht überziehen."
+    }
+   ],
+   "bringUrl": "https://ultrahanni.github.io/Kuechenplaner/woche-1.html",
+   "id": "woche-1"
+  }
+ ]
+}
