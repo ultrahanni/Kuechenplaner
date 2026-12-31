@@ -8,6 +8,17 @@ Alle Wochen stehen in `wochen.json` unter `weeks`. Eine neue Woche ist ein weite
 - `steps`: `at` in Minuten ab Start, `where`, `title`, `use` (Liste), `do` (Liste), `timer` in Minuten oder 0, `timerName`, `tip`.
 - Der Eintrag `notfall` ist das Kurzprogramm und bleibt stehen.
 
+## Abwechslung
+
+Vor jeder Planung alle Einträge in `wochen.json` lesen, sie sind die vollständige Historie.
+
+- Kein Gericht aus den letzten drei Wochen, auch nicht leicht verändert oder unter anderem Namen.
+- Ältere Gerichte höchstens zweimal pro Woche und nur, wenn sie gut bewertet sind. Mindestens zwei Gerichte pro Woche sind ganz neu.
+- Jeder Tag eine andere Geschmacksrichtung, jedes Haupteiweiß höchstens zweimal, andere Schwerpunkte als in der Vorwoche.
+- Wird ein Gericht wiederholt, exakt denselben Namen verwenden, sonst zählt die App es als neu.
+
+## Hochladen
+
 Danach `python3 werkzeug/seiten.py` ausführen (erzeugt die Seiten für Bring), alles committen und auf `main` pushen. Nach ein bis zwei Minuten ist die Woche in der App.
 
 Das Repository ist öffentlich: nur Gerichte, Zutaten und Kochschritte, nichts Persönliches.

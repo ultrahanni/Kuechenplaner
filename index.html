@@ -72,11 +72,17 @@ input[type=date],input[type=text],input[type=number]{font:inherit;font-size:16px
 .row .sw{padding:0 14px;min-width:92px}.row .sw[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 form.add{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}form.add input[type=text]{flex:1 1 180px}form.add input[type=number]{width:84px}
 @media(max-width:800px){.two{grid-template-columns:1fr}}
-@media(max-width:520px){nav{gap:0}nav button{padding:12px 11px;font-size:15px}}
+.plan label{display:block;font-weight:600;margin-bottom:14px}.plan label span{display:block;margin-bottom:4px}
+.plan textarea{font:inherit;font-size:16px;width:100%;min-height:92px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 12px;resize:vertical}
+.plan .nums{display:flex;flex-wrap:wrap;gap:0 20px}.plan input[type=number]{width:96px}.plan input[type=text]{width:100%}
+.plan details{margin-top:16px}.plan summary{cursor:pointer;font-weight:600;min-height:44px;align-content:center}.plan pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 Figtree,sans-serif;background:var(--panel);border-radius:12px;padding:14px;margin:0;max-height:340px;overflow:auto}
+.tag{font-size:14px;font-weight:700;border-radius:8px;padding:3px 9px;background:var(--panel);white-space:nowrap}.tag.y{background:var(--lemon);color:#2a1220}
+nav{overflow-x:auto;scrollbar-width:none}nav button{flex:none}
+@media(max-width:520px){nav{gap:0}nav button{padding:12px 9px;font-size:15px}}
 </style>
 </head><body>
 <header class="band"><div class="in"><div class="top"><div><h1>Küchenplaner</h1><p id="sub">Einmal kochen, die ganze Woche essen</p></div><select id="week" aria-label="Woche wählen" hidden></select></div>
-<nav role="tablist"><button role="tab" id="tab-woche" data-v="woche">Woche</button><button role="tab" id="tab-einkauf" data-v="einkauf">Einkauf</button><button role="tab" id="tab-kochen" data-v="kochen">Kochen</button><button role="tab" id="tab-vorrat" data-v="vorrat">Vorrat</button></nav></div></header>
+<nav role="tablist"><button role="tab" id="tab-woche" data-v="woche">Woche</button><button role="tab" id="tab-einkauf" data-v="einkauf">Einkauf</button><button role="tab" id="tab-kochen" data-v="kochen">Kochen</button><button role="tab" id="tab-vorrat" data-v="vorrat">Vorrat</button><button role="tab" id="tab-planen" data-v="planen">Planen</button></nav></div></header>
 <main class="band"><div class="in" id="view"><div class="empty"><h2>Wochenplan wird geladen …</h2></div></div></main>
 <div id="timers" class="band" hidden><div class="in"></div></div>
 <script>
@@ -128,7 +134,7 @@ function woche(w){
   return `${nx&&todo(nx)?`<p class="now">Heute für morgen (${esc(nx.dish)}): ${esc(nx.before)}</p>`:''}<div class="days">${w.days.map((x,i)=>`<button class="day" id="day-${i}" data-day="${i}" aria-pressed="${x===d}" style="background-color:${hue.test(x.color)?x.color:'#eee'}"><b>${esc(x.day)}${mo?`<i>${plus(mo,i).getDate()}.${plus(mo,i).getMonth()+1}.</i>`:''}</b>${i===ix?'<em>Heute</em>':''}${box(x.box||[])}<span>${esc(x.dish)}</span><small>${esc(x.store)}</small></button>`).join('')}</div>
   <section class="detail"><h2>${esc(d.long||d.day)}: ${esc(d.dish)}</h2><div><h3>Am Vortag</h3><p>${esc(d.before)}</p></div><div><h3>Zum Essen</h3><p>${esc(d.serve)}</p></div>
   <div class="rate"><h3>Wie war’s?</h3>${['Wieder','Ändern','Nie wieder'].map((l,i)=>`<button id="rate-${i}" data-rate="${l}" aria-pressed="${R.v===l}">${l}</button>`).join('')}<input type="text" id="rate-note" maxlength="200" data-note="${esc(d.dish)}" value="${esc(R.n)}" placeholder="Notiz, zum Beispiel: weniger Curry" aria-label="Notiz zum Gericht"></div></section>
-  <div class="bar"><label>Kochtag <input type="date" id="cook-day" value="${esc(cookDay(w))}"></label><button class="btn alt" id="ics" ${mo?'':'disabled'}>Erinnerungen in den Kalender</button><button class="btn alt" id="feedback" ${Object.keys(rate).length?'':'disabled'}>Bewertungen kopieren</button>${w.emergency?(N?`<button class="btn main" data-go="${esc(N.id)}" id="go-normal">Zurück zum normalen Plan</button>`:''):E?`<button class="btn main" data-go="${esc(E.id)}" id="go-short">Keine Zeit am Sonntag?</button>`:''}</div>
+  <div class="bar"><label>Kochtag <input type="date" id="cook-day" value="${esc(cookDay(w))}"></label><button class="btn alt" id="ics" ${mo?'':'disabled'}>Erinnerungen in den Kalender</button><button class="btn alt" id="feedback" ${Object.keys(rate).length?'':'disabled'}>Bewertungen kopieren</button><button class="btn alt" id="to-plan">Nächste Woche planen</button>${w.emergency?(N?`<button class="btn main" data-go="${esc(N.id)}" id="go-normal">Zurück zum normalen Plan</button>`:''):E?`<button class="btn main" data-go="${esc(E.id)}" id="go-short">Keine Zeit am Sonntag?</button>`:''}</div>
   <p class="note" role="status" style="margin-top:10px">${esc(msg||(mo?'Kocht ihr an einem anderen Tag, ändere den Kochtag. Kalenderwoche und Daten rücken dann mit.':'Trag den Kochtag ein, dann zeigt die App jeden Tag, was für morgen zu tun ist.'))}</p>`;
 }
 function ics(w){
@@ -146,6 +152,53 @@ function vorrat(w){
   <form class="add" id="add"><input type="text" id="f-name" list="f-list" maxlength="60" required placeholder="Gericht" aria-label="Gericht"><datalist id="f-list">${names.map(n=>`<option value="${esc(n)}">`).join('')}</datalist><input type="number" id="f-n" min="1" max="40" value="2" aria-label="Portionen"><button class="btn main">Eintragen</button></form>
   <p class="note" style="margin-top:8px">Ein XL-Beutel sind 2 Portionen.</p></section>
   <section><h2>Immer im Haus</h2><p class="note">Was da ist, wird beim Einkauf nicht mit angehakt.</p>${pantry().map((n,i)=>`<div class="row"><span>${esc(n)}</span><button class="sw" id="sw-${i}" data-stock="${esc(n)}" aria-pressed="${!!stock[n]}">${stock[n]?'Ist da':'Fehlt'}</button></div>`).join('')}</section></div><p class="note" role="status" style="margin-top:14px">${esc(msg)}</p>`;
+}
+/* Planen: Claude öffnen, mit Historie, Bewertungen und Vorräten */
+let plan=ls.get('plan',{days:6,pm:2,wish:'',use:'',likes:''});
+const real=()=>weeks.filter(w=>!w.emergency&&monday(w)).sort((a,b)=>monday(a)<monday(b)?1:-1);
+function target(){const n=new Date(),next=iso(plus(iso(n),((8-n.getDay())%7)||7)),R=real();const after=R.length?iso(plus(monday(R[0]),7)):next;return after>next?after:next}
+function history(){const m=new Map();for(const w of real())for(const d of w.days){const x=m.get(d.dish)||{times:0,last:monday(w)};x.times++;m.set(d.dish,x)}return[...m].map(([dish,x])=>({dish,...x,...(rate[dish]||{})}))}
+const short=mo=>'KW '+kw(mo)+'/'+plus(mo,3).getFullYear();
+function prompt(max=12){
+  const mo=target(),R=real(),H=history(),nev=H.filter(h=>h.v==='Nie wieder'),rt=Object.entries(rate).filter(([,o])=>o.v||o.n),line=(a,b)=>b?a+b+'\n':'';
+  const st=pantry().filter(n=>stock[n]),own=Math.max(0,plan.days-plan.pm);
+  return `Plane bitte die Mittagessen für meinen Küchenplaner: KW ${kw(mo)}, ${range(mo,6)}.
+
+UMFANG
+${plan.days} Mittagessen für 2 Personen, davon ${own} selbst vorgekocht und ${plan.pm} mit Prepmymeal XL. Einmal vorkochen, etwa 1,5, höchstens 2 Stunden, mit Ofen, Herd und Airfryer parallel.
+`+line('Wünsche: ',plan.wish.trim())+line('Muss verbraucht werden: ',plan.use.trim())+line('Vorlieben: ',plan.likes.trim())+(plan.likes.trim()?'':'Beachte, was du über unsere Essensvorlieben weißt. Weißt du nichts, frag kurz nach.\n')+`
+HISTORIE, neueste zuerst
+${R.slice(0,max).map(w=>short(monday(w))+': '+w.days.map(d=>d.dish).join('; ')).join('\n')||'Noch keine.'}
+
+BEWERTUNGEN
+${rt.map(([k,o])=>k+': '+[o.v,o.n].filter(Boolean).join(', ')).join('\n')||'Noch keine.'}
+
+VORRAT
+Im Gefrierfach: ${frozen.map(f=>f.n+' Portionen '+f.name).join('; ')||'nichts eingetragen'}
+Immer im Haus: ${st.join(', ')||'nichts eingetragen'}
+
+REGELN FÜR ABWECHSLUNG
+1. Kein Gericht aus den letzten drei Wochen, auch nicht leicht verändert oder unter anderem Namen.
+2. Ältere Gerichte gern wieder, wenn sie mit "Wieder" bewertet sind, höchstens zwei pro Woche. "Ändern" nur mit der genannten Änderung.${nev.length?' Nie mehr: '+nev.map(h=>h.dish).join('; ')+'.':' "Nie wieder" nie mehr.'}
+3. Mindestens zwei Gerichte, die es noch nie gab.
+4. Jeder Tag eine andere Geschmacksrichtung, jedes Haupteiweiß höchstens zweimal, andere Schwerpunkte als letzte Woche.
+
+ABLAUF
+Lies zuerst https://github.com/ultrahanni/Kuechenplaner (wochen.json mit der vollständigen Historie, werkzeug/ANLEITUNG.md mit dem Format). Zeig mir dann eine kurze Tabelle mit Tag, Gericht, Lagerung und "neu" oder "zuletzt KW …" und lass mich tauschen. Lade erst nach meinem Okay hoch, genau nach der Anleitung. Hast du hier keinen Schreibzugriff auf GitHub, sag es mir.`}
+/* Sehr lange Links kürzen: die ganze Historie steht ohnehin in wochen.json */
+function claudeUrl(){let u;for(let n=12;n>=3;n--){u='https://claude.ai/new?q='+encodeURIComponent(prompt(n));if(u.length<7500)break}return u}
+function planen(){
+  const mo=target();if(plan.for!==mo){if(plan.for){plan.wish='';plan.use=''}plan.for=mo;ls.set('plan',plan)}
+  const H=history().sort((a,b)=>a.last<b.last?1:-1),limit=iso(plus(mo,-21));
+  return `<div class="two plan"><section><h2>KW ${kw(mo)}, ${esc(range(mo,6))}</h2>
+  <div class="nums"><label><span>Tage mit Mittagessen</span><input type="number" id="p-days" data-plan="days" min="1" max="6" value="${+plan.days}"></label><label><span>davon Prepmymeal</span><input type="number" id="p-pm" data-plan="pm" min="0" max="6" value="${+plan.pm}"></label></div>
+  <label><span>Wünsche für diese Woche</span><textarea id="p-wish" data-plan="wish" maxlength="400" placeholder="Zum Beispiel: kein Hack, etwas mit Fisch">${esc(plan.wish)}</textarea></label>
+  <label><span>Muss verbraucht werden</span><input type="text" id="p-use" data-plan="use" maxlength="200" value="${esc(plan.use)}" placeholder="Zum Beispiel: halber Brokkoli, Feta"></label>
+  <label><span>Unsere Vorlieben (bleiben gespeichert)</span><textarea id="p-likes" data-plan="likes" maxlength="500" placeholder="Was ihr mögt und was nicht">${esc(plan.likes)}</textarea></label>
+  <div class="foot"><a class="btn main" id="claude" target="_blank" rel="noopener" href="${esc(claudeUrl())}">In Claude planen</a><button class="btn alt" id="copy-plan">Text kopieren</button></div>
+  <p class="note" role="status" style="margin-top:10px">${esc(msg||'Claude öffnet sich mit fertigem Text. Dort nur noch absenden. Bleibt das Feld leer, füge den Text ein, er ist schon kopiert.')}</p>
+  <details><summary>Was an Claude geht</summary><pre id="p-text">${esc(prompt())}</pre></details></section>
+  <section><h2>Bisherige Gerichte</h2><p class="note">Gerichte mit „Pause“ sind für KW ${kw(mo)} gesperrt, damit es abwechslungsreich bleibt.</p>${H.map(h=>`<div class="row"><span>${esc(h.dish)}<small>zuletzt ${short(h.last)}, ${h.times===1?'einmal':h.times+'-mal'} geplant${h.v?', '+esc(h.v):''}</small></span>${h.v==='Nie wieder'?'<b class="tag">Nie wieder</b>':h.last>=limit?'<b class="tag">Pause</b>':'<b class="tag y">Wieder möglich</b>'}</div>`).join('')}</section></div>`;
 }
 function einkauf(w){
   const G=[...new Set(w.shopping.map(s=>s.group))], home=s=>/^V/.test(s.group)&&stock[s.name], where=s=>home(s)?'Habt ihr da':s.group, gs=[...G,'Habt ihr da'].filter(g=>w.shopping.some(s=>where(s)===g)), need=w.shopping.filter(s=>!home(s)), ok=/^https:\/\/[^#?]+\.html$/.test(w.bringUrl||'');
@@ -174,7 +227,7 @@ function draw(){
   $('#sub').innerHTML='<strong>'+esc(label(w))+'</strong>'+(w.duration?'<br>'+esc(w.duration):'');
   const sel=$('#week'); sel.hidden=weeks.filter(x=>!x.emergency).length<2; sel.innerHTML=weeks.filter(x=>!x.emergency||x.id===wid).map(x=>`<option value="${esc(x.id)}" ${x.id===wid?'selected':''}>${esc(label(x))}</option>`).join('');
   const f=document.activeElement?.id;
-  try{$('#view').innerHTML={woche,einkauf,kochen,vorrat}[view](w)}catch(e){empty('Dieser Plan ist unvollständig','Bitte Claude, die Woche noch einmal zu speichern.')}
+  try{$('#view').innerHTML={woche,einkauf,kochen,vorrat,planen}[view](w)}catch(e){empty('Dieser Plan ist unvollständig','Bitte Claude, die Woche noch einmal zu speichern.')}
   bringLinks();
   if(f)document.getElementById(f)?.focus({preventScroll:true});
 }
@@ -213,7 +266,9 @@ document.addEventListener('click',e=>{
   if(!w)return;
   if(b.dataset.go){const c=cookDay(w),to=weeks.find(x=>x.id===b.dataset.go);if(to?.emergency&&c){cook[to.id]=c;ls.set('cook',cook)}pick(b.dataset.go);day=0;msg='';draw();scrollTo(0,0)}
   else if(b.dataset.rate){const n=(w.days[day]||w.days[0]).dish,o=rate[n]||{};rate[n]={...o,v:o.v===b.dataset.rate?'':b.dataset.rate};if(!rate[n].v&&!rate[n].n)delete rate[n];ls.set('rate',rate);draw()}
+  else if(b.id==='to-plan'){view='planen';msg='';ls.set('view',view);draw();scrollTo(0,0)}
   else if(b.id==='feedback'){const x='Bewertungen Küchenplaner:\n'+Object.entries(rate).map(([k,o])=>'- '+k+': '+[o.v,o.n].filter(Boolean).join(', ')).join('\n');Promise.resolve().then(()=>navigator.clipboard.writeText(x)).then(()=>msg='Kopiert. Füge es bei Claude im Chat ein, dann fließt es in die nächste Woche ein.',()=>msg='Kopieren ist hier nicht möglich.').then(draw)}
+  else if(b.id==='copy-plan'){Promise.resolve().then(()=>navigator.clipboard.writeText(prompt())).then(()=>msg='Kopiert. Füge den Text in einen neuen Claude-Chat ein.',()=>msg='Kopieren ist hier nicht möglich.').then(draw)}
   else if(b.id==='ics'){const u=URL.createObjectURL(new Blob([ics(w)],{type:'text/calendar'})),a=document.createElement('a');a.href=u;a.download='kuechenplaner.ics';a.click();setTimeout(()=>URL.revokeObjectURL(u),60000);msg='Öffne die geladene Datei, dann übernimmt dein Kalender die Termine.';draw()}
   else if(b.dataset.group){const x=w.shopping.filter(s=>s.group===b.dataset.group),v=x.some(s=>!ticks['s-'+s.id]);for(const s of x)if(v)ticks['s-'+s.id]=true;else delete ticks['s-'+s.id];msg='';save()}
   else if(b.dataset.stock){const n=b.dataset.stock;if(stock[n])delete stock[n];else stock[n]=true;ls.set('stock',stock);draw()}
@@ -232,6 +287,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{const k=e.target.dataset?.tick;if(k){msg='';if(e.target.checked)ticks[k]=true;else delete ticks[k];save()}else if(e.target.id==='week')pick(e.target.value);
   else if(e.target.id==='cook-day'){if(isDate(e.target.value))cook[wid]=e.target.value;else delete cook[wid];ls.set('cook',cook);msg='';draw()}
   else if(e.target.dataset?.note){const n=e.target.dataset.note,v=e.target.value.trim();rate[n]={...rate[n],n:v};if(!v&&!rate[n].v)delete rate[n];ls.set('rate',rate);document.getElementById('feedback')?.toggleAttribute('disabled',!Object.keys(rate).length)}});
+document.addEventListener('input',e=>{const k=e.target.dataset?.plan;if(!k)return;const v=e.target.value;
+  plan[k]=k==='days'?Math.min(6,Math.max(1,Math.round(+v)||6)):k==='pm'?Math.min(6,Math.max(0,Math.round(+v)||0)):v;plan.pm=Math.min(plan.pm,plan.days);ls.set('plan',plan);$('#claude').href=claudeUrl();$('#p-text').textContent=prompt()});
+document.addEventListener('click',e=>{if(e.target.closest('#claude'))navigator.clipboard?.writeText(prompt()).catch(()=>{})});
 document.addEventListener('submit',e=>{if(e.target.id!=='add')return;e.preventDefault();const name=$('#f-name').value.trim(),n=Math.min(40,Math.max(1,Math.round(+$('#f-n').value)||1));if(!name)return;
   const p=weeks.some(w=>w.days.some(d=>d.dish===name&&lunch(d)))||/prepmymeal/i.test(name);frozen.push({name,n,d:iso(new Date()),p});ls.set('frozen',frozen);draw()});
 
