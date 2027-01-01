@@ -8,6 +8,10 @@ Alle Wochen stehen in `wochen.json` unter `weeks`. Eine neue Woche ist ein weite
 - `steps`: `at` in Minuten ab Start, `where`, `title`, `use` (Liste), `do` (Liste), `timer` in Minuten oder 0, `timerName`, `tip`.
 - Der Eintrag `notfall` ist das Kurzprogramm und bleibt stehen.
 
+## Historie schützen
+
+`wochen.json` ist die einzige dauerhafte Historie. Frühere Wochen nie löschen oder überschreiben, neue nur ergänzen, nie mit Force pushen. `seiten.py` bricht ab, wenn eine frühere Woche fehlt. `--historie-aendern` nur, wenn eine schon hochgeladene Woche auf ausdrücklichen Wunsch geändert wird.
+
 ## Abwechslung
 
 Vor jeder Planung alle Einträge in `wochen.json` lesen, sie sind die vollständige Historie.

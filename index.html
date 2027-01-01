@@ -115,7 +115,8 @@ function box(ks){
 }
 
 /* Alles auf diesem Gerät gespeichert */
-let stock=ls.get('stock',{}),rate=ls.get('rate',{}),frozen=ls.get('frozen',[]),cook=ls.get('cook',{});
+let stock=ls.get('stock',{}),rate=ls.get('rate',{}),frozen=ls.get('frozen',[]),cook=ls.get('cook',{}),eaten=ls.get('eaten',{}),pending=null;
+navigator.storage?.persist?.().catch(()=>{});
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const plus=(s,n)=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d+n)};
 const isDate=s=>/^\d{4}-\d\d-\d\d$/.test(s||'');
@@ -131,9 +132,9 @@ const lunch=d=>/Prepmymeal/.test(d.store);
 function woche(w){
   const d=w.days[day]||w.days[0],mo=monday(w),today=iso(new Date()),ix=mo?w.days.findIndex((_,i)=>iso(plus(mo,i))===today):-1,mor=mo?w.days.findIndex((_,i)=>iso(plus(mo,i-1))===today):-1;
   const nx=mor>=0?w.days[mor]:null,R=rate[d.dish]||{},E=weeks.find(x=>x.emergency),N=weeks.find(x=>!x.emergency);
-  return `${nx&&todo(nx)?`<p class="now">Heute für morgen (${esc(nx.dish)}): ${esc(nx.before)}</p>`:''}<div class="days">${w.days.map((x,i)=>`<button class="day" id="day-${i}" data-day="${i}" aria-pressed="${x===d}" style="background-color:${hue.test(x.color)?x.color:'#eee'}"><b>${esc(x.day)}${mo?`<i>${plus(mo,i).getDate()}.${plus(mo,i).getMonth()+1}.</i>`:''}</b>${i===ix?'<em>Heute</em>':''}${box(x.box||[])}<span>${esc(x.dish)}</span><small>${esc(x.store)}</small></button>`).join('')}</div>
+  return `${nx&&todo(nx)?`<p class="now">Heute für morgen (${esc(nx.dish)}): ${esc(nx.before)}</p>`:''}<div class="days">${w.days.map((x,i)=>`<button class="day" id="day-${i}" data-day="${i}" aria-pressed="${x===d}" style="background-color:${hue.test(x.color)?x.color:'#eee'}"><b>${esc(x.day)}${mo?`<i>${plus(mo,i).getDate()}.${plus(mo,i).getMonth()+1}.</i>`:''}</b>${eaten[w.id+':'+i]?'<em>Gegessen</em>':i===ix?'<em>Heute</em>':''}${box(x.box||[])}<span>${esc(x.dish)}</span><small>${esc(x.store)}</small></button>`).join('')}</div>
   <section class="detail"><h2>${esc(d.long||d.day)}: ${esc(d.dish)}</h2><div><h3>Am Vortag</h3><p>${esc(d.before)}</p></div><div><h3>Zum Essen</h3><p>${esc(d.serve)}</p></div>
-  <div class="rate"><h3>Wie war’s?</h3>${['Wieder','Ändern','Nie wieder'].map((l,i)=>`<button id="rate-${i}" data-rate="${l}" aria-pressed="${R.v===l}">${l}</button>`).join('')}<input type="text" id="rate-note" maxlength="200" data-note="${esc(d.dish)}" value="${esc(R.n)}" placeholder="Notiz, zum Beispiel: weniger Curry" aria-label="Notiz zum Gericht"></div></section>
+  <div class="rate"><button id="eat" aria-pressed="${!!eaten[w.id+':'+w.days.indexOf(d)]}">${eaten[w.id+':'+w.days.indexOf(d)]?'Gegessen':'Als gegessen abhaken'}</button><h3>Wie war’s?</h3>${['Wieder','Ändern','Nie wieder'].map((l,i)=>`<button id="rate-${i}" data-rate="${l}" aria-pressed="${R.v===l}">${l}</button>`).join('')}<input type="text" id="rate-note" maxlength="200" data-note="${esc(d.dish)}" value="${esc(R.n)}" placeholder="Notiz, zum Beispiel: weniger Curry" aria-label="Notiz zum Gericht"></div></section>
   <div class="bar"><label>Kochtag <input type="date" id="cook-day" value="${esc(cookDay(w))}"></label><button class="btn alt" id="ics" ${mo?'':'disabled'}>Erinnerungen in den Kalender</button><button class="btn alt" id="feedback" ${Object.keys(rate).length?'':'disabled'}>Bewertungen kopieren</button><button class="btn alt" id="to-plan">Nächste Woche planen</button>${w.emergency?(N?`<button class="btn main" data-go="${esc(N.id)}" id="go-normal">Zurück zum normalen Plan</button>`:''):E?`<button class="btn main" data-go="${esc(E.id)}" id="go-short">Keine Zeit am Sonntag?</button>`:''}</div>
   <p class="note" role="status" style="margin-top:10px">${esc(msg||(mo?'Kocht ihr an einem anderen Tag, ändere den Kochtag. Kalenderwoche und Daten rücken dann mit.':'Trag den Kochtag ein, dann zeigt die App jeden Tag, was für morgen zu tun ist.'))}</p>`;
 }
@@ -144,6 +145,17 @@ function ics(w){
     return['BEGIN:VEVENT','UID:'+w.id+'-'+mo+'-'+i+'@kuechenplaner','DTSTAMP:'+st,'DTSTART:'+z(day,p?'073000':'200000'),'DTEND:'+z(day,p?'074500':'201500'),'SUMMARY:'+q((p?'Beutel':'Box')+' in den Kühlschrank: '+d.dish),'DESCRIPTION:'+q(d.before),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+q(d.dish),'TRIGGER:PT0M','END:VALARM','END:VEVENT']});
   return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Kuechenplaner//DE',...ev,'END:VCALENDAR'].map(fold).join('\r\n')+'\r\n';
 }
+const backup=()=>JSON.stringify({app:'kuechenplaner',v:1,date:iso(new Date()),stock,rate,frozen,cook,eaten,plan});
+/* Sicherung prüfen, nur bekannte Felder mit passenden Werten übernehmen */
+function check(x){pending=null;try{const o=JSON.parse(x);if(o.app!=='kuechenplaner')throw 0;const S=(s,n)=>String(s??'').slice(0,n),E=o=>Object.entries(o&&typeof o==='object'?o:{}),F=Object.fromEntries,N=(n,a,b,z)=>Number.isFinite(+n)?Math.min(b,Math.max(a,Math.round(+n))):z,q=o.plan||{};
+  pending={date:isDate(o.date)?o.date:iso(new Date()),stock:F(E(o.stock).filter(([,v])=>v===true)),rate:F(E(o.rate).map(([k,v])=>[k,{v:['Wieder','Ändern','Nie wieder'].includes(v?.v)?v.v:'',n:S(v?.n,200)}])),
+  frozen:(Array.isArray(o.frozen)?o.frozen:[]).filter(f=>f&&f.name&&isDate(f.d)).map(f=>({name:S(f.name,60),n:N(f.n,1,99,1),d:f.d,p:!!f.p})),cook:F(E(o.cook).filter(([,v])=>isDate(v))),
+  eaten:F(E(o.eaten).map(([k,v])=>[k,v&&v.n&&isDate(v.d)?{name:S(v.name,60),n:N(v.n,1,2,1),d:v.d,p:!!v.p}:{n:0}])),plan:{days:N(q.days,1,6,6),pm:N(q.pm,0,6,2),wish:S(q.wish,400),use:S(q.use,200),likes:S(q.likes,500),...(isDate(q.for)&&{for:q.for})}};msg=''}
+  catch{msg='Das ist keine Sicherung vom Küchenplaner.'}draw()}
+function safe(){const s=ls.get('saved',''),old=!isDate(s)||Date.now()-plus(s,0)>30*864e5,any=Object.keys(rate).length||frozen.length||plan.likes;
+  return `<section class="plan" style="margin-top:32px"><h2 style="font-size:28px">Sicherung</h2><p class="note">Wochen, Gerichte und Rezepte liegen sicher bei GitHub. Bewertungen, Vorrat, Gefrierfach und Vorlieben liegen nur auf diesem Gerät. ${isDate(s)?'Letzte Sicherung: '+plus(s,0).toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'})+'.':'Noch nie gesichert.'}</p>${any&&old?'<p class="now" style="margin:12px 0 0">Zeit für eine Sicherung.</p>':''}
+  ${pending?`<p class="now" style="margin:14px 0">Sicherung vom ${plus(pending.date,0).toLocaleDateString('de-DE')}: ${Object.keys(pending.rate).length} Bewertungen, ${pending.frozen.length} Einträge im Gefrierfach. Sie ersetzt alles auf diesem Gerät.</p><div class="foot"><button class="btn main" id="load-yes">Ersetzen</button><button class="btn alt" id="load-no">Abbrechen</button></div>`:
+  `<div class="foot" style="margin-top:14px"><button class="btn main" id="save-file">Daten sichern</button><button class="btn alt" id="save-copy">Als Text kopieren</button></div><details><summary>Wiederherstellen</summary><label><span>Datei auswählen</span><input type="file" id="restore-file" accept=".json,application/json"></label><label><span>oder Text einfügen</span><textarea id="restore"></textarea></label><button class="btn alt" id="load-text">Prüfen</button></details>`}</section>`}
 const pantry=()=>[...new Set(weeks.flatMap(w=>w.shopping.filter(s=>/^V/.test(s.group)).map(s=>s.name)))];
 function vorrat(w){
   const names=[...new Set(weeks.flatMap(x=>x.days.filter(d=>/Gefrierfach|Prepmymeal/.test(d.store)).map(d=>d.dish)))],sum=frozen.reduce((a,f)=>a+f.n,0);
@@ -151,7 +163,7 @@ function vorrat(w){
   ${frozen.map((f,i)=>({f,i})).sort((a,b)=>a.f.d<b.f.d?-1:1).map(({f,i})=>{const age=Math.floor((Date.now()-plus(f.d,0))/864e5),old=!f.p&&age>=90;return `<div class="row ${old?'old':''}"><span>${esc(f.name)}<small>seit ${plus(f.d,0).toLocaleDateString('de-DE',{day:'numeric',month:'short',year:'numeric'})}${f.p?', Haltbarkeit steht auf der Packung':old?', bald essen':''}</small></span><button data-less="${i}" id="less-${i}" aria-label="Eine Portion weniger">−</button><strong>${f.n}</strong><button data-more="${i}" id="more-${i}" aria-label="Eine Portion mehr">+</button></div>`}).join('')}
   <form class="add" id="add"><input type="text" id="f-name" list="f-list" maxlength="60" required placeholder="Gericht" aria-label="Gericht"><datalist id="f-list">${names.map(n=>`<option value="${esc(n)}">`).join('')}</datalist><input type="number" id="f-n" min="1" max="40" value="2" aria-label="Portionen"><button class="btn main">Eintragen</button></form>
   <p class="note" style="margin-top:8px">Ein XL-Beutel sind 2 Portionen.</p></section>
-  <section><h2>Immer im Haus</h2><p class="note">Was da ist, wird beim Einkauf nicht mit angehakt.</p>${pantry().map((n,i)=>`<div class="row"><span>${esc(n)}</span><button class="sw" id="sw-${i}" data-stock="${esc(n)}" aria-pressed="${!!stock[n]}">${stock[n]?'Ist da':'Fehlt'}</button></div>`).join('')}</section></div><p class="note" role="status" style="margin-top:14px">${esc(msg)}</p>`;
+  <section><h2>Immer im Haus</h2><p class="note">Was da ist, wird beim Einkauf nicht mit angehakt.</p>${pantry().map((n,i)=>`<div class="row"><span>${esc(n)}</span><button class="sw" id="sw-${i}" data-stock="${esc(n)}" aria-pressed="${!!stock[n]}">${stock[n]?'Ist da':'Fehlt'}</button></div>`).join('')}</section></div>${safe()}<p class="note" role="status" style="margin-top:14px">${esc(msg)}</p>`;
 }
 /* Planen: Claude öffnen, mit Historie, Bewertungen und Vorräten */
 let plan=ls.get('plan',{days:6,pm:2,wish:'',use:'',likes:''});
@@ -267,6 +279,16 @@ document.addEventListener('click',e=>{
   if(b.dataset.go){const c=cookDay(w),to=weeks.find(x=>x.id===b.dataset.go);if(to?.emergency&&c){cook[to.id]=c;ls.set('cook',cook)}pick(b.dataset.go);day=0;msg='';draw();scrollTo(0,0)}
   else if(b.dataset.rate){const n=(w.days[day]||w.days[0]).dish,o=rate[n]||{};rate[n]={...o,v:o.v===b.dataset.rate?'':b.dataset.rate};if(!rate[n].v&&!rate[n].n)delete rate[n];ls.set('rate',rate);draw()}
   else if(b.id==='to-plan'){view='planen';msg='';ls.set('view',view);draw();scrollTo(0,0)}
+  else if(b.id==='eat'){const i=w.days[day]?day:0,d=w.days[i],k=w.id+':'+i,o=eaten[k];msg='';
+    if(o){if(o.n){const f=frozen.find(f=>f.name===o.name&&f.d===o.d);if(f)f.n+=o.n;else frozen.push({name:o.name,n:o.n,d:o.d,p:o.p})}delete eaten[k]}
+    else{const byAge=[...frozen].sort((a,b)=>a.d<b.d?-1:1),f=/Gefrierfach|Prepmymeal/.test(d.store)&&(byAge.find(f=>f.name===d.dish)||(lunch(d)&&byAge.find(f=>f.p)));
+      if(f){const n=Math.min(2,f.n);eaten[k]={name:f.name,n,d:f.d,p:f.p};f.n-=n;frozen=frozen.filter(f=>f.n>0);msg=n+(n===1?' Portion ':' Portionen ')+f.name+' aus dem Gefrierfach abgezogen.'}else eaten[k]={n:0}}
+    ls.set('eaten',eaten);ls.set('frozen',frozen);draw()}
+  else if(b.id==='save-file'){const u=URL.createObjectURL(new Blob([backup()],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='kuechenplaner-sicherung-'+iso(new Date())+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),60000);ls.set('saved',iso(new Date()));msg='Sicherung erstellt. Lege die Datei am besten in deine Cloud oder schick sie dir selbst.';draw()}
+  else if(b.id==='save-copy'){Promise.resolve().then(()=>navigator.clipboard.writeText(backup())).then(()=>{ls.set('saved',iso(new Date()));msg='Sicherung kopiert. Füge sie auf dem anderen Gerät unter Wiederherstellen ein.'},()=>msg='Kopieren ist hier nicht möglich.').then(draw)}
+  else if(b.id==='load-text')check($('#restore').value)
+  else if(b.id==='load-no'){pending=null;msg='';draw()}
+  else if(b.id==='load-yes'&&pending){const p=pending;pending=null;stock=p.stock;rate=p.rate;frozen=p.frozen;cook=p.cook;eaten=p.eaten;plan=p.plan;for(const k of['stock','rate','frozen','cook','eaten','plan'])ls.set(k,p[k]);msg='Wiederhergestellt.';draw()}
   else if(b.id==='feedback'){const x='Bewertungen Küchenplaner:\n'+Object.entries(rate).map(([k,o])=>'- '+k+': '+[o.v,o.n].filter(Boolean).join(', ')).join('\n');Promise.resolve().then(()=>navigator.clipboard.writeText(x)).then(()=>msg='Kopiert. Füge es bei Claude im Chat ein, dann fließt es in die nächste Woche ein.',()=>msg='Kopieren ist hier nicht möglich.').then(draw)}
   else if(b.id==='copy-plan'){Promise.resolve().then(()=>navigator.clipboard.writeText(prompt())).then(()=>msg='Kopiert. Füge den Text in einen neuen Claude-Chat ein.',()=>msg='Kopieren ist hier nicht möglich.').then(draw)}
   else if(b.id==='ics'){const u=URL.createObjectURL(new Blob([ics(w)],{type:'text/calendar'})),a=document.createElement('a');a.href=u;a.download='kuechenplaner.ics';a.click();setTimeout(()=>URL.revokeObjectURL(u),60000);msg='Öffne die geladene Datei, dann übernimmt dein Kalender die Termine.';draw()}
@@ -285,6 +307,7 @@ document.addEventListener('click',e=>{
   else if(b.id==='copy'){const t=w.shopping.filter(s=>ticks['s-'+s.id]).map(s=>s.name+(s.amount?' '+s.amount:'')).join('\n');Promise.resolve().then(()=>navigator.clipboard.writeText(t)).then(()=>msg='Liste kopiert.',()=>msg='Kopieren ist hier nicht möglich.').then(draw)}
 });
 document.addEventListener('change',e=>{const k=e.target.dataset?.tick;if(k){msg='';if(e.target.checked)ticks[k]=true;else delete ticks[k];save()}else if(e.target.id==='week')pick(e.target.value);
+  else if(e.target.id==='restore-file'){const f=e.target.files[0];if(f&&f.size<2e6)f.text().then(check)}
   else if(e.target.id==='cook-day'){if(isDate(e.target.value))cook[wid]=e.target.value;else delete cook[wid];ls.set('cook',cook);msg='';draw()}
   else if(e.target.dataset?.note){const n=e.target.dataset.note,v=e.target.value.trim();rate[n]={...rate[n],n:v};if(!v&&!rate[n].v)delete rate[n];ls.set('rate',rate);document.getElementById('feedback')?.toggleAttribute('disabled',!Object.keys(rate).length)}});
 document.addEventListener('input',e=>{const k=e.target.dataset?.plan;if(!k)return;const v=e.target.value;
