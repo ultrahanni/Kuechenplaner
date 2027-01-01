@@ -12,6 +12,12 @@ Alle Wochen stehen in `wochen.json` unter `weeks`. Eine neue Woche ist ein weite
 
 `wochen.json` ist die einzige dauerhafte Historie. Frühere Wochen nie löschen oder überschreiben, neue nur ergänzen, nie mit Force pushen. `seiten.py` bricht ab, wenn eine frühere Woche fehlt. `--historie-aendern` nur, wenn eine schon hochgeladene Woche auf ausdrücklichen Wunsch geändert wird.
 
+## Bewertungen
+
+`bewertungen.json` ordnet jedem Gericht genau einen Wert zu: `{"Linsen-Hack-Bolognese": "Wieder"}`. Erlaubt sind `Wieder`, `Ändern`, `Nie wieder`.
+
+Vor der Planung lesen und mit den Bewertungen aus dem Chat zusammenführen, die aus dem Chat gehen vor. Beim Hochladen einer Woche mit speichern: vorhandene Einträge behalten, neue ergänzen, geänderte ersetzen, ausdrücklich zurückgenommene entfernen. **Notizen nie speichern**, die Datei ist öffentlich.
+
 ## Abwechslung
 
 Vor jeder Planung alle Einträge in `wochen.json` lesen, sie sind die vollständige Historie.

@@ -17,6 +17,10 @@ if g.returncode==0 and "--historie-aendern" not in sys.argv:
     for w in json.loads(g.stdout)["weeks"]:
         if now.get(w["id"])!=[d["dish"] for d in w["days"]]: sys.exit(f"ABBRUCH: {w['id']} fehlt oder hat andere Gerichte. Frühere Wochen nie löschen. Nur bei gewollter Änderung: --historie-aendern")
 if len({w["id"] for w in W})!=len(W): sys.exit("ABBRUCH: doppelte id")
+# Bewertungen: nur bekannte Gerichte und feste Werte, keine Notizen
+B_=json.load(open(R/"bewertungen.json")); known={d["dish"] for w in W for d in w["days"]}
+for k,v in B_.items():
+    if k not in known or v not in ("Wieder","Ändern","Nie wieder"): sys.exit(f"ABBRUCH: bewertungen.json, Eintrag {k!r}: unbekanntes Gericht oder anderer Wert als Wieder, Ändern, Nie wieder. Notizen gehören nicht hinein.")
 for w in W:
     i=w["id"]; S=w["shopping"]; G=list(dict.fromkeys(x["group"] for x in S))
     for old in R.glob(i+"-*.html"): old.unlink()
