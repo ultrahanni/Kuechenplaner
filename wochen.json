@@ -438,6 +438,505 @@
    "start": "2027-01-04"
   },
   {
+   "nr": 202702,
+   "title": "KW 2",
+   "duration": "Vorkochen in etwa 1,5 Stunden, dazu 2 Beutel Prepmymeal XL",
+   "days": [
+    {
+     "day": "Mo",
+     "long": "Montag",
+     "dish": "Dill-Senf-Lachs mit Kartoffeln und grünen Bohnen",
+     "store": "Kühlschrank",
+     "color": "#ffb59e",
+     "box": [
+      "kartoffel",
+      "gemuese",
+      "dip"
+     ],
+     "before": "Nichts zu tun. Der Dip bleibt in einem eigenen kleinen Behälter.",
+     "serve": "Box bis zum Essen gekühlt lassen. Ohne Dip durcherhitzen, bis sie dampft. Dip kalt dazugeben."
+    },
+    {
+     "day": "Di",
+     "long": "Dienstag",
+     "dish": "Ofen-Feta-Nudeln mit Kirschtomaten und Zucchini",
+     "store": "Kühlschrank",
+     "color": "#f59a83",
+     "box": [
+      "nudeln",
+      "tomate"
+     ],
+     "before": "Nichts zu tun.",
+     "serve": "Mit einem Schuss Wasser durcherhitzen, bis es dampft, dabei einmal umrühren."
+    },
+    {
+     "day": "Mi",
+     "long": "Mittwoch",
+     "dish": "Seelachs, Reis & Gemüse",
+     "store": "Prepmymeal XL",
+     "color": "#bfe0d4",
+     "box": [
+      "reis",
+      "gemuese"
+     ],
+     "before": "Beutel schon am Morgen des Vortags in den Kühlschrank legen, 1 kg braucht zum Auftauen lange. Abends auf zwei Boxen teilen.",
+     "serve": "Nach Packungsangabe erhitzen."
+    },
+    {
+     "day": "Do",
+     "long": "Donnerstag",
+     "dish": "Milder Süßkartoffel-Erdnuss-Topf mit Kichererbsen und Reis",
+     "store": "Gefrierfach",
+     "color": "#ffc46b",
+     "box": [
+      "curry",
+      "reis"
+     ],
+     "before": "Box am Vorabend aus dem Gefrierfach in den Kühlschrank stellen.",
+     "serve": "Durcherhitzen, bis es dampft, dabei einmal umrühren."
+    },
+    {
+     "day": "Fr",
+     "long": "Freitag",
+     "dish": "Käsespätzle mit Hähnchen",
+     "store": "Prepmymeal XL",
+     "color": "#f3e3b8",
+     "box": [
+      "nudeln",
+      "rahm",
+      "haehnchen"
+     ],
+     "before": "Beutel schon am Morgen des Vortags in den Kühlschrank legen, 1 kg braucht zum Auftauen lange. Abends auf zwei Boxen teilen.",
+     "serve": "Nach Packungsangabe erhitzen."
+    },
+    {
+     "day": "Sa",
+     "long": "Samstag",
+     "dish": "Puten-Ananas-Pfanne süß-sauer mit Reis",
+     "store": "Gefrierfach",
+     "color": "#ffd966",
+     "box": [
+      "gemuese",
+      "haehnchen",
+      "reis"
+     ],
+     "before": "Box am Vorabend aus dem Gefrierfach in den Kühlschrank stellen.",
+     "serve": "Durcherhitzen, bis es dampft, dabei einmal umrühren."
+    }
+   ],
+   "shopping": [
+    {
+     "id": "1",
+     "group": "Fleisch",
+     "name": "Lachsfilet, ohne Haut",
+     "amount": "300 g"
+    },
+    {
+     "id": "2",
+     "group": "Fleisch",
+     "name": "Putenbrust",
+     "amount": "350 g"
+    },
+    {
+     "id": "3",
+     "group": "Gemüse und Obst",
+     "name": "Kartoffeln, festkochend",
+     "amount": "500 g"
+    },
+    {
+     "id": "4",
+     "group": "Gemüse und Obst",
+     "name": "Grüne Bohnen, tiefgekühlt",
+     "amount": "250 g"
+    },
+    {
+     "id": "5",
+     "group": "Gemüse und Obst",
+     "name": "Süßkartoffeln",
+     "amount": "400 g"
+    },
+    {
+     "id": "6",
+     "group": "Gemüse und Obst",
+     "name": "Kirschtomaten",
+     "amount": "400 g"
+    },
+    {
+     "id": "7",
+     "group": "Gemüse und Obst",
+     "name": "Zucchini",
+     "amount": "1 Stück"
+    },
+    {
+     "id": "8",
+     "group": "Gemüse und Obst",
+     "name": "Paprika",
+     "amount": "2 Stück"
+    },
+    {
+     "id": "9",
+     "group": "Gemüse und Obst",
+     "name": "Möhren",
+     "amount": "2 Stück"
+    },
+    {
+     "id": "10",
+     "group": "Gemüse und Obst",
+     "name": "Zwiebel, klein",
+     "amount": "1 Stück"
+    },
+    {
+     "id": "11",
+     "group": "Gemüse und Obst",
+     "name": "Dill",
+     "amount": "1 Bund"
+    },
+    {
+     "id": "12",
+     "group": "Kühlregal",
+     "name": "Feta",
+     "amount": "200 g"
+    },
+    {
+     "id": "13",
+     "group": "Kühlregal",
+     "name": "Naturjoghurt",
+     "amount": "150 g"
+    },
+    {
+     "id": "14",
+     "group": "Vorrat",
+     "name": "Reis",
+     "amount": "270 g"
+    },
+    {
+     "id": "15",
+     "group": "Vorrat",
+     "name": "Nudeln",
+     "amount": "200 g"
+    },
+    {
+     "id": "16",
+     "group": "Vorrat",
+     "name": "Passierte Tomaten",
+     "amount": "500 g"
+    },
+    {
+     "id": "17",
+     "group": "Vorrat",
+     "name": "Kichererbsen",
+     "amount": "1 Dose"
+    },
+    {
+     "id": "18",
+     "group": "Vorrat",
+     "name": "Ananasstücke, in Saft",
+     "amount": "1 kleine Dose"
+    },
+    {
+     "id": "19",
+     "group": "Vorrat",
+     "name": "Erdnussmus",
+     "amount": "60 g"
+    },
+    {
+     "id": "20",
+     "group": "Vielleicht noch da",
+     "name": "Gemüsebrühe",
+     "amount": "300 ml"
+    },
+    {
+     "id": "21",
+     "group": "Vielleicht noch da",
+     "name": "Öl",
+     "amount": "5 EL"
+    },
+    {
+     "id": "22",
+     "group": "Vielleicht noch da",
+     "name": "Senf, mild",
+     "amount": "2 TL"
+    },
+    {
+     "id": "23",
+     "group": "Vielleicht noch da",
+     "name": "Sojasoße",
+     "amount": "2 EL"
+    },
+    {
+     "id": "24",
+     "group": "Vielleicht noch da",
+     "name": "Heller Essig",
+     "amount": "1 EL"
+    },
+    {
+     "id": "25",
+     "group": "Vielleicht noch da",
+     "name": "Speisestärke",
+     "amount": "1 TL"
+    },
+    {
+     "id": "26",
+     "group": "Vielleicht noch da",
+     "name": "Paprika edelsüß",
+     "amount": "1 TL"
+    },
+    {
+     "id": "27",
+     "group": "Vielleicht noch da",
+     "name": "Kreuzkümmel",
+     "amount": "½ TL"
+    },
+    {
+     "id": "28",
+     "group": "Vielleicht noch da",
+     "name": "Oregano",
+     "amount": "1 TL"
+    },
+    {
+     "id": "29",
+     "group": "Vielleicht noch da",
+     "name": "Salz und Pfeffer",
+     "amount": ""
+    }
+   ],
+   "steps": [
+    {
+     "at": 0,
+     "where": "Arbeitsplatte",
+     "title": "Alles bereitstellen",
+     "use": [
+      "8 Boxen",
+      "2 kleine Dip-Behälter",
+      "1 Auflaufform",
+      "3 Töpfe",
+      "1 Pfanne"
+     ],
+     "do": [
+      "Ofen auf 200 °C Umluft vorheizen.",
+      "300 ml Gemüsebrühe anrühren.",
+      "Zwiebel und 1 Möhre fein reiben. So verkochen sie fast ganz."
+     ],
+     "timer": 0,
+     "timerName": "",
+     "tip": ""
+    },
+    {
+     "at": 8,
+     "where": "Ofen",
+     "title": "Feta und Gemüse in den Ofen",
+     "use": [
+      "200 g Feta",
+      "400 g Kirschtomaten",
+      "1 Zucchini",
+      "1 TL Oregano"
+     ],
+     "do": [
+      "Zucchini in 1 cm kleine Würfel schneiden, mit den ganzen Tomaten, 2 EL Öl und Oregano in der Auflaufform mischen.",
+      "Feta am Stück in die Mitte setzen.",
+      "Form auf die mittlere Schiene schieben. Kein Salz nötig, der Feta bringt genug mit."
+     ],
+     "timer": 30,
+     "timerName": "Ofen-Feta",
+     "tip": ""
+    },
+    {
+     "at": 15,
+     "where": "Herd, großer Topf",
+     "title": "Erdnuss-Topf ansetzen",
+     "use": [
+      "400 g Süßkartoffeln",
+      "1 Dose Kichererbsen",
+      "300 g passierte Tomaten",
+      "300 ml Brühe"
+     ],
+     "do": [
+      "Süßkartoffeln schälen und in 1,5 cm kleine Würfel schneiden. Kichererbsen abspülen.",
+      "Geriebene Zwiebel und Möhre in 1 EL Öl 3 Minuten anbraten.",
+      "1 TL Paprika edelsüß und ½ TL Kreuzkümmel kurz mitrösten.",
+      "Süßkartoffeln, Kichererbsen, Tomaten und Brühe dazugeben, aufkochen, dann den Timer starten.",
+      "Mit Deckel bei kleiner Hitze köcheln lassen und ab und zu umrühren."
+     ],
+     "timer": 20,
+     "timerName": "Erdnuss-Topf",
+     "tip": ""
+    },
+    {
+     "at": 29,
+     "where": "Herd, zweiter Topf",
+     "title": "Kartoffeln und Bohnen kochen",
+     "use": [
+      "500 g Kartoffeln",
+      "250 g grüne Bohnen"
+     ],
+     "do": [
+      "Wasser im Wasserkocher erhitzen.",
+      "Kartoffeln schälen und in 2 cm große Stücke schneiden.",
+      "Mit den gefrorenen Bohnen in kochendes Salzwasser geben. Den Timer starten, sobald es wieder sprudelt."
+     ],
+     "timer": 14,
+     "timerName": "Kartoffeln und Bohnen",
+     "tip": "Die Bohnen müssen mindestens 10 Minuten sprudelnd kochen, roh sind sie unverträglich."
+    },
+    {
+     "at": 40,
+     "where": "Herd, dritter Topf",
+     "title": "Reis kochen",
+     "use": [
+      "270 g Reis",
+      "540 ml Wasser"
+     ],
+     "do": [
+      "Reis abspülen, mit Wasser und ½ TL Salz aufkochen.",
+      "Deckel drauf, kleinste Stufe, Timer starten.",
+      "Danach 5 Minuten ohne Hitze quellen lassen."
+     ],
+     "timer": 12,
+     "timerName": "Reis",
+     "tip": "Steht auf der Reispackung etwas anderes, gilt die Packung."
+    },
+    {
+     "at": 45,
+     "where": "Arbeitsplatte",
+     "title": "Gemüse schneiden, Topf abschmecken",
+     "use": [
+      "2 Paprika",
+      "1 Möhre",
+      "60 g Erdnussmus"
+     ],
+     "do": [
+      "Auflaufform aus dem Ofen nehmen, wenn der Timer klingelt, und den Ofen ausschalten.",
+      "Paprika in Stücke und Möhre in dünne Scheiben schneiden, für die Ananas-Pfanne beiseitestellen.",
+      "Sind die Süßkartoffeln weich, Erdnussmus einrühren und mit Salz abschmecken. Topf vom Herd nehmen."
+     ],
+     "timer": 0,
+     "timerName": "",
+     "tip": ""
+    },
+    {
+     "at": 52,
+     "where": "Airfryer",
+     "title": "Lachs garen",
+     "use": [
+      "300 g Lachsfilet",
+      "1 TL Senf"
+     ],
+     "do": [
+      "Lachs in 2 Stücke teilen, mit 1 EL Öl, 1 TL Senf und etwas Salz einstreichen.",
+      "Bei 180 °C garen.",
+      "Dickste Stelle prüfen: Der Lachs muss bis in die Mitte hell sein und leicht zerfallen. Mit Thermometer: mindestens 70 °C."
+     ],
+     "timer": 10,
+     "timerName": "Lachs",
+     "tip": "Brett, Messer und Hände nach dem rohen Fisch heiß mit Spülmittel waschen."
+    },
+    {
+     "at": 56,
+     "where": "Herd, zweiter Topf",
+     "title": "Nudeln kochen",
+     "use": [
+      "200 g Nudeln"
+     ],
+     "do": [
+      "Kartoffeln und Bohnen abgießen und beiseitestellen. Im selben Topf frisches Salzwasser aus dem Wasserkocher aufkochen.",
+      "Nudeln 1 Minute kürzer kochen, als auf der Packung steht. Sie garen beim Aufwärmen nach.",
+      "Eine halbe Tasse Nudelwasser aufheben, dann abgießen."
+     ],
+     "timer": 9,
+     "timerName": "Nudeln",
+     "tip": ""
+    },
+    {
+     "at": 60,
+     "where": "Herd, Pfanne",
+     "title": "Puten-Ananas-Pfanne kochen",
+     "use": [
+      "350 g Putenbrust",
+      "1 kleine Dose Ananas",
+      "200 g passierte Tomaten",
+      "2 EL Sojasoße",
+      "1 EL Essig",
+      "1 TL Speisestärke"
+     ],
+     "do": [
+      "Pute in 2 cm große Stücke schneiden und in 1 EL Öl rundum anbraten, etwa 5 Minuten.",
+      "Paprika und Möhre 3 Minuten mitbraten.",
+      "Ananassaft aus der Dose mit Stärke, Sojasoße und Essig glatt rühren. Mit Tomaten und Ananasstücken dazugeben, aufkochen, Timer starten.",
+      "Größtes Stück anschneiden: Es muss durchgehend weiß sein, mit Thermometer mindestens 74 °C."
+     ],
+     "timer": 7,
+     "timerName": "Puten-Pfanne",
+     "tip": "Brett, Messer und Hände nach dem rohen Fleisch heiß mit Spülmittel waschen."
+    },
+    {
+     "at": 74,
+     "where": "Arbeitsplatte",
+     "title": "Feta-Nudeln mischen",
+     "use": [],
+     "do": [
+      "Feta und Tomaten in der Form mit einer Gabel zerdrücken und cremig rühren.",
+      "Nudeln und so viel Nudelwasser unterheben, dass die Soße schön saftig ist.",
+      "Mit Pfeffer abschmecken."
+     ],
+     "timer": 0,
+     "timerName": "",
+     "tip": ""
+    },
+    {
+     "at": 78,
+     "where": "Arbeitsplatte",
+     "title": "Dill-Senf-Dip rühren",
+     "use": [
+      "150 g Joghurt",
+      "1 Bund Dill",
+      "1 TL Senf"
+     ],
+     "do": [
+      "Dill fein hacken, mit Joghurt, Senf, Salz und Pfeffer verrühren.",
+      "In die zwei Dip-Behälter füllen und kalt stellen."
+     ],
+     "timer": 0,
+     "timerName": "",
+     "tip": ""
+    },
+    {
+     "at": 82,
+     "where": "Arbeitsplatte",
+     "title": "Boxen füllen",
+     "use": [
+      "8 Boxen"
+     ],
+     "do": [
+      "2 Boxen Montag: Lachs, Kartoffeln und Bohnen.",
+      "2 Boxen Dienstag: Feta-Nudeln.",
+      "2 Boxen Donnerstag: Erdnuss-Topf und die Hälfte vom Reis.",
+      "2 Boxen Samstag: Puten-Ananas-Pfanne und die andere Hälfte vom Reis.",
+      "Donnerstag und Samstag beschriften."
+     ],
+     "timer": 0,
+     "timerName": "",
+     "tip": ""
+    },
+    {
+     "at": 90,
+     "where": "Kühlschrank und Gefrierfach",
+     "title": "Abkühlen und wegräumen",
+     "use": [],
+     "do": [
+      "Boxen offen abkühlen lassen, höchstens 30 Minuten.",
+      "Montag und Dienstag in den Kühlschrank.",
+      "Donnerstag und Samstag ins Gefrierfach."
+     ],
+     "timer": 30,
+     "timerName": "Boxen kalt stellen",
+     "tip": "Gekochter Reis und Fisch verderben bei Zimmertemperatur schnell. Den Timer deshalb nicht überziehen."
+    }
+   ],
+   "bringUrl": "https://ultrahanni.github.io/Kuechenplaner/2027-kw02.html",
+   "id": "2027-kw02",
+   "start": "2027-01-11"
+  },
+  {
    "id": "notfall",
    "nr": 0,
    "emergency": true,
