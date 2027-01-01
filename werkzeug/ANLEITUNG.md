@@ -3,7 +3,7 @@
 Alle Wochen stehen in `wochen.json` unter `weeks`. Eine neue Woche ist ein weiterer Eintrag, alte Einträge bleiben unverändert.
 
 - `start`: der Montag als `JJJJ-MM-TT`. Daraus berechnet die App Kalenderwoche und Tagesspanne. `title`: „KW 2“ (Kalenderwoche nach ISO). `id`: `2027-kw02`; `nr`: `202702` (Jahr und zweistellige KW, die höchste wird zuerst angezeigt). `duration`: Text. `bringUrl`: `https://ultrahanni.github.io/Kuechenplaner/<id>.html` (Groß-/Kleinschreibung beachten). Die erste Woche hat noch die id `woche-1`.
-- `days`: sechs Einträge Mo bis Sa. `store` ist genau `Kühlschrank`, `Gefrierfach` oder `Prepmymeal XL`. `before` beginnt mit „Nichts zu tun“, wenn am Vortag nichts anliegt. `box`: 1 bis 3 Fächer aus reis, nudeln, gemuese, tomate, curry, chili, dip, haehnchen, kartoffel, rahm. `color`: helle Farbe als #rrggbb.
+- `days`: sechs Einträge Mo bis Sa. `store` ist genau `Kühlschrank`, `Gefrierfach` oder `Prepmymeal XL`. `before` beginnt mit „Nichts zu tun“, wenn am Vortag nichts anliegt. `box`: 1 bis 3 Fächer aus reis, nudeln, gemuese, tomate, curry, chili, dip, haehnchen, kartoffel, rahm. Die Farbe der Kachel ergibt sich aus `store`, `color` wird nicht mehr gebraucht.
 - `shopping`: `id` fortlaufend als Text, `group` genau eine von Fleisch, Gemüse und Obst, Kühlregal, Vorrat, Vielleicht noch da. Artikelnamen wie in früheren Wochen schreiben, damit die Vorratsliste sie erkennt. Mengen müssen zu den Kochschritten passen.
 - `steps`: `at` in Minuten ab Start, `where`, `title`, `use` (Liste), `do` (Liste), `timer` in Minuten oder 0, `timerName`, `tip`.
 - Der Eintrag `notfall` ist das Kurzprogramm und bleibt stehen.
