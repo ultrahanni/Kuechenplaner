@@ -22,6 +22,7 @@ Vor der Planung lesen und mit den Bewertungen aus dem Chat zusammenführen, die 
 
 Vor jeder Planung alle Einträge in `wochen.json` lesen, sie sind die vollständige Historie.
 
+- `wochen.json` zeigt, was geplant war. Meldet der Chat ein Gericht als „nicht gekocht“, zählt es nicht als gegessen: keine Sperre, bevorzugt wieder vorschlagen. Frühere Wochen trotzdem nicht ändern.
 - Kein Gericht aus den letzten drei Wochen, auch nicht leicht verändert oder unter anderem Namen.
 - Ältere Gerichte höchstens zweimal pro Woche und nur, wenn sie gut bewertet sind. Mindestens zwei Gerichte pro Woche sind ganz neu.
 - Jeder Tag eine andere Geschmacksrichtung, jedes Haupteiweiß höchstens zweimal, andere Schwerpunkte als in der Vorwoche.

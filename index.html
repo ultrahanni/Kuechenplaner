@@ -65,9 +65,11 @@ button:disabled{opacity:.45;cursor:default}
 input[type=date],input[type=text],input[type=number]{font:inherit;font-size:16px;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;max-width:100%}
 .rate{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:14px}
 .rate button{padding:0 18px;background:var(--bg);border:2px solid var(--line)}.rate button[aria-pressed=true]{background:var(--lemon);color:#2a1220;border-color:var(--lemon)}
+.rate.st{padding-bottom:0}.st button[data-done=nein][aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.day.off{opacity:.55}.wk{margin-bottom:26px}.wk h3{font-size:19px}.wk .row{flex-wrap:wrap;padding-block:6px}.wk .row span{flex:1 1 190px}.wk .row button{padding:0 12px}
 .rate input{flex:1 1 220px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:20px 48px}.two h2{font-size:28px;margin-bottom:8px}
-.row{display:flex;align-items:center;gap:10px;min-height:60px;border-bottom:1px solid var(--line)}.row span{flex:1}.row small{display:block;color:var(--soft);font-size:14px}.row strong{font-size:22px;min-width:1.5em;text-align:center}.row button{min-width:48px;background:var(--panel);border:2px solid var(--line)}
+.row{display:flex;align-items:center;gap:10px;min-height:60px;border-bottom:1px solid var(--line)}.row span{flex:1}.row small{display:block;color:var(--soft);font-size:14px}.row strong{font-size:22px;min-width:1.5em;text-align:center}.row button{min-width:48px;background:var(--panel);border:2px solid var(--line)}.st button[aria-pressed=true]{background:var(--lemon);color:#2a1220;border-color:var(--lemon)}
 .old small{color:var(--redtext);font-weight:700}
 .row .sw{padding:0 14px;min-width:92px}.row .sw[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 form.add{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}form.add input[type=text]{flex:1 1 180px}form.add input[type=number]{width:84px}
@@ -115,7 +117,11 @@ function box(ks){
 }
 
 /* Alles auf diesem Gerät gespeichert */
-let stock=ls.get('stock',{}),rate=ls.get('rate',{}),frozen=ls.get('frozen',[]),cook=ls.get('cook',{}),eaten=ls.get('eaten',{}),pending=null,shared={};
+let stock=ls.get('stock',{}),rate=ls.get('rate',{}),frozen=ls.get('frozen',[]),cook=ls.get('cook',{}),eaten=ls.get('eaten',{}),pending=null,shared={},done=ls.get('done',{});
+/* done: 'ja' oder 'nein' je Woche und Tag. Ohne Angabe gilt ein Gericht als gekocht, Gegessenes immer */
+const skipped=(w,i)=>done[w.id+':'+i]==='nein'&&!eaten[w.id+':'+i];
+const noLabel=d=>/Prepmymeal/.test(d.store)?'Nicht gegessen':'Nicht gekocht',yesLabel=d=>/Prepmymeal/.test(d.store)?'Gegessen':'Gekocht';
+const doneBtns=(w,i)=>{const d=w.days[i],k=w.id+':'+i,e=!!eaten[k],v=e?'ja':done[k];return `<button id="ja-${esc(w.id)}-${i}" data-done="ja" data-key="${esc(k)}" aria-pressed="${v==='ja'}">${yesLabel(d)}</button><button id="nein-${esc(w.id)}-${i}" data-done="nein" data-key="${esc(k)}" aria-pressed="${v==='nein'}" ${e?'disabled':''}>${noLabel(d)}</button>`};
 /* Bewertung: was auf diesem Gerät steht, geht vor, sonst gilt die auf GitHub gespeicherte. Leeres v heißt: hier bewusst entfernt */
 const VAL=['Wieder','Ändern','Nie wieder'],rated=n=>({v:rate[n]?.v??shared[n]??'',n:rate[n]?.n||''});
 const allRated=()=>[...new Set([...Object.keys(shared),...Object.keys(rate)])].map(k=>[k,rated(k)]).filter(([,o])=>o.v||o.n);
@@ -136,10 +142,10 @@ const lunch=d=>/Prepmymeal/.test(d.store);
 function woche(w){
   const d=w.days[day]||w.days[0],mo=monday(w),today=iso(new Date()),ix=mo?w.days.findIndex((_,i)=>iso(plus(mo,i))===today):-1,mor=mo?w.days.findIndex((_,i)=>iso(plus(mo,i-1))===today):-1;
   const nx=mor>=0?w.days[mor]:null,R=rated(d.dish),E=weeks.find(x=>x.emergency),N=weeks.find(x=>!x.emergency);
-  return `${nx&&todo(nx)?`<p class="now">Heute für morgen (${esc(nx.dish)}): ${esc(nx.before)}</p>`:''}<div class="days">${w.days.map((x,i)=>`<button class="day" id="day-${i}" data-day="${i}" aria-pressed="${x===d}" style="background-color:${hue.test(x.color)?x.color:'#eee'}"><b>${esc(x.day)}${mo?`<i>${plus(mo,i).getDate()}.${plus(mo,i).getMonth()+1}.</i>`:''}</b>${eaten[w.id+':'+i]?'<em>Gegessen</em>':i===ix?'<em>Heute</em>':''}${box(x.box||[])}<span>${esc(x.dish)}</span><small>${esc(x.store)}</small></button>`).join('')}</div>
+  return `${nx&&todo(nx)?`<p class="now">Heute für morgen (${esc(nx.dish)}): ${esc(nx.before)}</p>`:''}<div class="days">${w.days.map((x,i)=>`<button class="day ${skipped(w,i)?'off':''}" id="day-${i}" data-day="${i}" aria-pressed="${x===d}" style="background-color:${hue.test(x.color)?x.color:'#eee'}"><b>${esc(x.day)}${mo?`<i>${plus(mo,i).getDate()}.${plus(mo,i).getMonth()+1}.</i>`:''}</b>${eaten[w.id+':'+i]?'<em>Gegessen</em>':skipped(w,i)?`<em>${noLabel(x)}</em>`:i===ix?'<em>Heute</em>':''}${box(x.box||[])}<span>${esc(x.dish)}</span><small>${esc(x.store)}</small></button>`).join('')}</div>
   <section class="detail"><h2>${esc(d.long||d.day)}: ${esc(d.dish)}</h2><div><h3>Am Vortag</h3><p>${esc(d.before)}</p></div><div><h3>Zum Essen</h3><p>${esc(d.serve)}</p></div>
-  <div class="rate"><button id="eat" aria-pressed="${!!eaten[w.id+':'+w.days.indexOf(d)]}">${eaten[w.id+':'+w.days.indexOf(d)]?'Gegessen':'Als gegessen abhaken'}</button><h3>Wie war’s?</h3>${['Wieder','Ändern','Nie wieder'].map((l,i)=>`<button id="rate-${i}" data-rate="${l}" aria-pressed="${R.v===l}">${l}</button>`).join('')}<input type="text" id="rate-note" maxlength="200" data-note="${esc(d.dish)}" value="${esc(R.n)}" placeholder="Notiz, zum Beispiel: weniger Curry" aria-label="Notiz zum Gericht"></div></section>
-  <div class="bar"><label>Kochtag <input type="date" id="cook-day" value="${esc(cookDay(w))}"></label><button class="btn alt" id="ics" ${mo?'':'disabled'}>Erinnerungen in den Kalender</button><button class="btn alt" id="feedback" ${allRated().length?'':'disabled'}>Bewertungen kopieren</button><button class="btn alt" id="to-plan">Nächste Woche planen</button>${w.emergency?(N?`<button class="btn main" data-go="${esc(N.id)}" id="go-normal">Zurück zum normalen Plan</button>`:''):E?`<button class="btn main" data-go="${esc(E.id)}" id="go-short">Keine Zeit am Sonntag?</button>`:''}</div>
+  ${w.emergency?'':`<div class="rate st"><h3>Status</h3>${doneBtns(w,w.days.indexOf(d))}${d.store==='Kühlschrank'?'':`<button id="eat" ${skipped(w,w.days.indexOf(d))?'disabled':''} aria-pressed="${!!eaten[w.id+':'+w.days.indexOf(d)]}">${eaten[w.id+':'+w.days.indexOf(d)]?'Vom Gefrierfach abgezogen':'Vom Gefrierfach abziehen'}</button>`}</div>`}<div class="rate"><h3>Wie war’s?</h3>${['Wieder','Ändern','Nie wieder'].map((l,i)=>`<button id="rate-${i}" data-rate="${l}" aria-pressed="${R.v===l}">${l}</button>`).join('')}<input type="text" id="rate-note" maxlength="200" data-note="${esc(d.dish)}" value="${esc(R.n)}" placeholder="Notiz, zum Beispiel: weniger Curry" aria-label="Notiz zum Gericht"></div></section>
+  <div class="bar"><label>Kochtag <input type="date" id="cook-day" value="${esc(cookDay(w))}"></label><button class="btn alt" id="ics" ${mo?'':'disabled'}>Erinnerungen in den Kalender</button><button class="btn alt" id="feedback" ${allRated().length||missed().length?'':'disabled'}>Bewertungen kopieren</button><button class="btn alt" id="to-plan">Nächste Woche planen</button>${w.emergency?(N?`<button class="btn main" data-go="${esc(N.id)}" id="go-normal">Zurück zum normalen Plan</button>`:''):E?`<button class="btn main" data-go="${esc(E.id)}" id="go-short">Keine Zeit am Sonntag?</button>`:''}</div>
   <p class="note" role="status" style="margin-top:10px">${esc(msg||(mo?'Kocht ihr an einem anderen Tag, ändere den Kochtag. Kalenderwoche und Daten rücken dann mit.':'Trag den Kochtag ein, dann zeigt die App jeden Tag, was für morgen zu tun ist.'))}</p>`;
 }
 function ics(w){
@@ -149,15 +155,15 @@ function ics(w){
     return['BEGIN:VEVENT','UID:'+w.id+'-'+mo+'-'+i+'@kuechenplaner','DTSTAMP:'+st,'DTSTART:'+z(day,p?'073000':'200000'),'DTEND:'+z(day,p?'074500':'201500'),'SUMMARY:'+q((p?'Beutel':'Box')+' in den Kühlschrank: '+d.dish),'DESCRIPTION:'+q(d.before),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+q(d.dish),'TRIGGER:PT0M','END:VALARM','END:VEVENT']});
   return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Kuechenplaner//DE',...ev,'END:VCALENDAR'].map(fold).join('\r\n')+'\r\n';
 }
-const backup=()=>JSON.stringify({app:'kuechenplaner',v:1,date:iso(new Date()),stock,rate,frozen,cook,eaten,plan});
+const backup=()=>JSON.stringify({app:'kuechenplaner',v:1,date:iso(new Date()),stock,rate,frozen,cook,eaten,done,plan});
 /* Sicherung prüfen, nur bekannte Felder mit passenden Werten übernehmen */
 function check(x){pending=null;try{const o=JSON.parse(x);if(o.app!=='kuechenplaner')throw 0;const S=(s,n)=>String(s??'').slice(0,n),E=o=>Object.entries(o&&typeof o==='object'?o:{}),F=Object.fromEntries,N=(n,a,b,z)=>Number.isFinite(+n)?Math.min(b,Math.max(a,Math.round(+n))):z,q=o.plan||{};
   pending={date:isDate(o.date)?o.date:iso(new Date()),stock:F(E(o.stock).filter(([,v])=>v===true)),rate:F(E(o.rate).map(([k,v])=>[k,{...(typeof v?.v==='string'&&{v:VAL.includes(v.v)?v.v:''}),n:S(v?.n,200)}])),
   frozen:(Array.isArray(o.frozen)?o.frozen:[]).filter(f=>f&&f.name&&isDate(f.d)).map(f=>({name:S(f.name,60),n:N(f.n,1,99,1),d:f.d,p:!!f.p})),cook:F(E(o.cook).filter(([,v])=>isDate(v))),
-  eaten:F(E(o.eaten).map(([k,v])=>[k,v&&v.n&&isDate(v.d)?{name:S(v.name,60),n:N(v.n,1,2,1),d:v.d,p:!!v.p}:{n:0}])),plan:{days:N(q.days,1,6,6),pm:N(q.pm,0,6,2),wish:S(q.wish,400),use:S(q.use,200),likes:S(q.likes,500),...(isDate(q.for)&&{for:q.for})}};msg=''}
+  done:F(E(o.done).filter(([,v])=>v==='ja'||v==='nein')),eaten:F(E(o.eaten).map(([k,v])=>[k,v&&v.n&&isDate(v.d)?{name:S(v.name,60),n:N(v.n,1,2,1),d:v.d,p:!!v.p}:{n:0}])),plan:{days:N(q.days,1,6,6),pm:N(q.pm,0,6,2),wish:S(q.wish,400),use:S(q.use,200),likes:S(q.likes,500),...(isDate(q.for)&&{for:q.for})}};msg=''}
   catch{msg='Das ist keine Sicherung vom Küchenplaner.'}draw()}
 function safe(){const s=ls.get('saved',''),old=!isDate(s)||Date.now()-plus(s,0)>30*864e5,any=Object.keys(rate).length||frozen.length||plan.likes;
-  return `<section class="plan" style="margin-top:32px"><h2 style="font-size:28px">Sicherung</h2><p class="note">Wochen, Gerichte und Rezepte liegen sicher bei GitHub. Bewertungen kommen bei jeder Planung dazu${unsaved()?', '+unsaved()+(unsaved()===1?' neue ist':' neue sind')+' noch nicht dort':''}. Notizen, Vorrat, Gefrierfach und Vorlieben liegen nur auf diesem Gerät. ${isDate(s)?'Letzte Sicherung: '+plus(s,0).toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'})+'.':'Noch nie gesichert.'}</p>${any&&old?'<p class="now" style="margin:12px 0 0">Zeit für eine Sicherung.</p>':''}
+  return `<section class="plan" style="margin-top:32px"><h2 style="font-size:28px">Sicherung</h2><p class="note">Wochen, Gerichte und Rezepte liegen sicher bei GitHub. Bewertungen kommen bei jeder Planung dazu${unsaved()?', '+unsaved()+(unsaved()===1?' neue ist':' neue sind')+' noch nicht dort':''}. Notizen, Vorrat, Gefrierfach, Vorlieben und was ihr gekocht habt liegen nur auf diesem Gerät. ${isDate(s)?'Letzte Sicherung: '+plus(s,0).toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'})+'.':'Noch nie gesichert.'}</p>${any&&old?'<p class="now" style="margin:12px 0 0">Zeit für eine Sicherung.</p>':''}
   ${pending?`<p class="now" style="margin:14px 0">Sicherung vom ${plus(pending.date,0).toLocaleDateString('de-DE')}: ${Object.keys(pending.rate).length} Bewertungen, ${pending.frozen.length} Einträge im Gefrierfach. Sie ersetzt alles auf diesem Gerät.</p><div class="foot"><button class="btn main" id="load-yes">Ersetzen</button><button class="btn alt" id="load-no">Abbrechen</button></div>`:
   `<div class="foot" style="margin-top:14px"><button class="btn main" id="save-file">Daten sichern</button><button class="btn alt" id="save-copy">Als Text kopieren</button></div><details><summary>Wiederherstellen</summary><label><span>Datei auswählen</span><input type="file" id="restore-file" accept=".json,application/json"></label><label><span>oder Text einfügen</span><textarea id="restore"></textarea></label><button class="btn alt" id="load-text">Prüfen</button></details>`}</section>`}
 const pantry=()=>[...new Set(weeks.flatMap(w=>w.shopping.filter(s=>/^V/.test(s.group)).map(s=>s.name)))];
@@ -173,7 +179,11 @@ function vorrat(w){
 let plan=ls.get('plan',{days:6,pm:2,wish:'',use:'',likes:''});
 const real=()=>weeks.filter(w=>!w.emergency&&monday(w)).sort((a,b)=>monday(a)<monday(b)?1:-1);
 function target(){const n=new Date(),next=iso(plus(iso(n),((8-n.getDay())%7)||7)),R=real();const after=R.length?iso(plus(monday(R[0]),7)):next;return after>next?after:next}
-function history(){const m=new Map();for(const w of real())for(const d of w.days){const x=m.get(d.dish)||{times:0,last:monday(w)};x.times++;m.set(d.dish,x)}return[...m].map(([dish,x])=>({dish,...x,...rated(dish)}))}
+function history(){const m=new Map();for(const w of real())for(const [i,d] of w.days.entries()){if(skipped(w,i))continue;const x=m.get(d.dish)||{times:0,last:monday(w)};x.times++;m.set(d.dish,x)}return[...m].map(([dish,x])=>({dish,...x,...rated(dish)}))}
+/* Geplant, aber ausgefallen und seitdem nicht doch gekocht */
+function missed(){const out=new Map();for(const w of real())w.days.forEach((d,i)=>{if(skipped(w,i)&&!out.has(d.dish)&&!real().some(x=>monday(x)>monday(w)&&x.days.some((y,k)=>y.dish===d.dish&&!skipped(x,k))))out.set(d.dish,monday(w))});return[...out].map(([dish,mo])=>({dish,mo}))}
+/* Start mit der laufenden oder nächsten Woche, sonst mit der letzten */
+function current(){const t=iso(new Date()),R=real(),c=R.filter(w=>iso(plus(monday(w),w.days.length-1))>=t).pop();return(c||R[0]||weeks[0]).id}
 const short=mo=>'KW '+kw(mo)+'/'+plus(mo,3).getFullYear();
 function prompt(max=12){
   const mo=target(),R=real(),H=history(),nev=H.filter(h=>h.v==='Nie wieder'),rt=allRated(),gone=Object.entries(rate).filter(([k,o])=>o.v===''&&shared[k]).map(([k])=>k),line=(a,b)=>b?a+b+'\n':'';
@@ -184,7 +194,12 @@ UMFANG
 ${plan.days} Mittagessen für 2 Personen, davon ${own} selbst vorgekocht und ${plan.pm} mit Prepmymeal XL. Einmal vorkochen, etwa 1,5, höchstens 2 Stunden, mit Ofen, Herd und Airfryer parallel.
 `+line('Wünsche: ',plan.wish.trim())+line('Muss verbraucht werden: ',plan.use.trim())+line('Vorlieben: ',plan.likes.trim())+(plan.likes.trim()?'':'Beachte, was du über unsere Essensvorlieben weißt. Weißt du nichts, frag kurz nach.\n')+`
 HISTORIE, neueste zuerst
-${R.slice(0,max).map(w=>short(monday(w))+': '+w.days.map(d=>d.dish).join('; ')).join('\n')||'Noch keine.'}
+${R.slice(0,max).map(w=>{const c=w.days.filter((_,i)=>!skipped(w,i));return short(monday(w))+': '+(c.length?c.map(d=>d.dish).join('; '):'nichts gekocht, Woche ausgefallen')}).join('\n')||'Noch keine.'}
+${missed().length?`
+GEPLANT, ABER NICHT GEKOCHT
+${missed().map(x=>x.dish+' ('+short(x.mo)+')').join('; ')}
+Das zählt nicht als gegessen, auch wenn es in wochen.json steht. Die Sperre von drei Wochen gilt dafür nicht. Schlag es bevorzugt wieder vor, außer es ist mit "Nie wieder" bewertet. Ist eine ganze Woche ausgefallen, biete mir an, sie so zu übernehmen.
+`:''}
 
 BEWERTUNGEN
 ${rt.map(([k,o])=>k+': '+[o.v,o.n].filter(Boolean).join(', ')).join('\n')||'Noch keine.'}${gone.length?'\nBewertung zurückgenommen: '+gone.join('; '):''}
@@ -205,7 +220,7 @@ Lies zuerst https://github.com/ultrahanni/Kuechenplaner (wochen.json mit der vol
 function claudeUrl(){let u;for(let n=12;n>=3;n--){u='https://claude.ai/new?q='+encodeURIComponent(prompt(n));if(u.length<7500)break}return u}
 function planen(){
   const mo=target();if(plan.for!==mo){if(plan.for){plan.wish='';plan.use=''}plan.for=mo;ls.set('plan',plan)}
-  const H=history().sort((a,b)=>a.last<b.last?1:-1),limit=iso(plus(mo,-21));
+  const M=missed(),past=real().filter(w=>monday(w)<=iso(new Date())).slice(0,2),H=history().sort((a,b)=>a.last<b.last?1:-1),limit=iso(plus(mo,-21));
   return `<div class="two plan"><section><h2>KW ${kw(mo)}, ${esc(range(mo,6))}</h2>
   <div class="nums"><label><span>Tage mit Mittagessen</span><input type="number" id="p-days" data-plan="days" min="1" max="6" value="${+plan.days}"></label><label><span>davon Prepmymeal</span><input type="number" id="p-pm" data-plan="pm" min="0" max="6" value="${+plan.pm}"></label></div>
   <label><span>Wünsche für diese Woche</span><textarea id="p-wish" data-plan="wish" maxlength="400" placeholder="Zum Beispiel: kein Hack, etwas mit Fisch">${esc(plan.wish)}</textarea></label>
@@ -214,7 +229,7 @@ function planen(){
   <div class="foot"><a class="btn main" id="claude" target="_blank" rel="noopener" href="${esc(claudeUrl())}">In Claude planen</a><button class="btn alt" id="copy-plan">Text kopieren</button></div>
   <p class="note" role="status" style="margin-top:10px">${esc(msg||'Claude öffnet sich mit fertigem Text. Dort nur noch absenden. Bleibt das Feld leer, füge den Text ein, er ist schon kopiert.')}</p>
   <details><summary>Was an Claude geht</summary><pre id="p-text">${esc(prompt())}</pre></details></section>
-  <section><h2>Bisherige Gerichte</h2><p class="note">Gerichte mit „Pause“ sind für KW ${kw(mo)} gesperrt, damit es abwechslungsreich bleibt.</p>${H.map(h=>`<div class="row"><span>${esc(h.dish)}<small>zuletzt ${short(h.last)}, ${h.times===1?'einmal':h.times+'-mal'} geplant${h.v?', '+esc(h.v):''}</small></span>${h.v==='Nie wieder'?'<b class="tag">Nie wieder</b>':h.last>=limit?'<b class="tag">Pause</b>':'<b class="tag y">Wieder möglich</b>'}</div>`).join('')}</section></div>`;
+  <section>${past.length?`<h2>Was habt ihr gekocht?</h2><p class="note">Nur Ausgefallenes antippen. Ohne Angabe zählt es als gekocht.</p>${past.map(w=>`<div class="wk"><div class="row"><span><h3>${esc(label(w))}</h3></span><button id="all-no-${esc(w.id)}" data-week="${esc(w.id)}">${w.days.every((_,i)=>skipped(w,i)||eaten[w.id+':'+i])?'Doch gekocht':'Ganze Woche ausgefallen'}</button></div>${w.days.map((d,i)=>`<div class="row st"><span>${esc(d.dish)}<small>${esc(d.long||d.day)}</small></span>${doneBtns(w,i)}</div>`).join('')}</div>`).join('')}`:''}${M.length?`<h2>Noch offen</h2><p class="note">Geplant, aber ausgefallen. Claude schlägt es bevorzugt wieder vor.</p><div class="wk">${M.map(x=>`<div class="row"><span>${esc(x.dish)}<small>geplant ${short(x.mo)}</small></span><b class="tag y">Sofort möglich</b></div>`).join('')}</div>`:''}<h2>Bisherige Gerichte</h2><p class="note">Gerichte mit „Pause“ sind für KW ${kw(mo)} gesperrt, damit es abwechslungsreich bleibt.</p>${H.map(h=>`<div class="row"><span>${esc(h.dish)}<small>zuletzt ${short(h.last)}, ${h.times===1?'einmal':h.times+'-mal'} geplant${h.v?', '+esc(h.v):''}</small></span>${h.v==='Nie wieder'?'<b class="tag">Nie wieder</b>':h.last>=limit?'<b class="tag">Pause</b>':'<b class="tag y">Wieder möglich</b>'}</div>`).join('')}</section></div>`;
 }
 function einkauf(w){
   const G=[...new Set(w.shopping.map(s=>s.group))], home=s=>/^V/.test(s.group)&&stock[s.name], where=s=>home(s)?'Habt ihr da':s.group, gs=[...G,'Habt ihr da'].filter(g=>w.shopping.some(s=>where(s)===g)), need=w.shopping.filter(s=>!home(s)), ok=/^https:\/\/[^#?]+\.html$/.test(w.bringUrl||'');
@@ -283,6 +298,8 @@ document.addEventListener('click',e=>{
   if(b.dataset.go){const c=cookDay(w),to=weeks.find(x=>x.id===b.dataset.go);if(to?.emergency&&c){cook[to.id]=c;ls.set('cook',cook)}pick(b.dataset.go);day=0;msg='';draw();scrollTo(0,0)}
   else if(b.dataset.rate){const n=(w.days[day]||w.days[0]).dish,o=rated(n);rate[n]={...rate[n],v:o.v===b.dataset.rate?'':b.dataset.rate};if(!rate[n].v&&!rate[n].n&&!shared[n])delete rate[n];ls.set('rate',rate);draw()}
   else if(b.id==='to-plan'){view='planen';msg='';ls.set('view',view);draw();scrollTo(0,0)}
+  else if(b.dataset.done){const k=b.dataset.key;if(done[k]===b.dataset.done)delete done[k];else done[k]=b.dataset.done;ls.set('done',done);msg='';draw()}
+  else if(b.dataset.week){const x=weeks.find(x=>x.id===b.dataset.week);if(x){const off=!x.days.every((_,i)=>skipped(x,i)||eaten[x.id+':'+i]);x.days.forEach((_,i)=>{const k=x.id+':'+i;if(eaten[k])return;if(off)done[k]='nein';else delete done[k]});ls.set('done',done);msg='';draw()}}
   else if(b.id==='eat'){const i=w.days[day]?day:0,d=w.days[i],k=w.id+':'+i,o=eaten[k];msg='';
     if(o){if(o.n){const f=frozen.find(f=>f.name===o.name&&f.d===o.d);if(f)f.n+=o.n;else frozen.push({name:o.name,n:o.n,d:o.d,p:o.p})}delete eaten[k]}
     else{const byAge=[...frozen].sort((a,b)=>a.d<b.d?-1:1),f=/Gefrierfach|Prepmymeal/.test(d.store)&&(byAge.find(f=>f.name===d.dish)||(lunch(d)&&byAge.find(f=>f.p)));
@@ -292,8 +309,8 @@ document.addEventListener('click',e=>{
   else if(b.id==='save-copy'){Promise.resolve().then(()=>navigator.clipboard.writeText(backup())).then(()=>{ls.set('saved',iso(new Date()));msg='Sicherung kopiert. Füge sie auf dem anderen Gerät unter Wiederherstellen ein.'},()=>msg='Kopieren ist hier nicht möglich.').then(draw)}
   else if(b.id==='load-text')check($('#restore').value)
   else if(b.id==='load-no'){pending=null;msg='';draw()}
-  else if(b.id==='load-yes'&&pending){const p=pending;pending=null;stock=p.stock;rate=p.rate;frozen=p.frozen;cook=p.cook;eaten=p.eaten;plan=p.plan;for(const k of['stock','rate','frozen','cook','eaten','plan'])ls.set(k,p[k]);msg='Wiederhergestellt.';draw()}
-  else if(b.id==='feedback'){const x='Bewertungen Küchenplaner:\n'+allRated().map(([k,o])=>'- '+k+': '+[o.v,o.n].filter(Boolean).join(', ')).join('\n');Promise.resolve().then(()=>navigator.clipboard.writeText(x)).then(()=>msg='Kopiert. Füge es bei Claude im Chat ein, dann fließt es in die nächste Woche ein.',()=>msg='Kopieren ist hier nicht möglich.').then(draw)}
+  else if(b.id==='load-yes'&&pending){const p=pending;pending=null;stock=p.stock;rate=p.rate;frozen=p.frozen;cook=p.cook;eaten=p.eaten;done=p.done;plan=p.plan;for(const k of['stock','rate','frozen','cook','eaten','done','plan'])ls.set(k,p[k]);msg='Wiederhergestellt.';draw()}
+  else if(b.id==='feedback'){const x='Bewertungen Küchenplaner:\n'+allRated().map(([k,o])=>'- '+k+': '+[o.v,o.n].filter(Boolean).join(', ')).join('\n')+(missed().length?'\nNicht gekocht, zählt nicht als gegessen:\n'+missed().map(x=>'- '+x.dish+' ('+short(x.mo)+')').join('\n'):'');Promise.resolve().then(()=>navigator.clipboard.writeText(x)).then(()=>msg='Kopiert. Füge es bei Claude im Chat ein, dann fließt es in die nächste Woche ein.',()=>msg='Kopieren ist hier nicht möglich.').then(draw)}
   else if(b.id==='copy-plan'){Promise.resolve().then(()=>navigator.clipboard.writeText(prompt())).then(()=>msg='Kopiert. Füge den Text in einen neuen Claude-Chat ein.',()=>msg='Kopieren ist hier nicht möglich.').then(draw)}
   else if(b.id==='ics'){const u=URL.createObjectURL(new Blob([ics(w)],{type:'text/calendar'})),a=document.createElement('a');a.href=u;a.download='kuechenplaner.ics';a.click();setTimeout(()=>URL.revokeObjectURL(u),60000);msg='Öffne die geladene Datei, dann übernimmt dein Kalender die Termine.';draw()}
   else if(b.dataset.group){const x=w.shopping.filter(s=>s.group===b.dataset.group),v=x.some(s=>!ticks['s-'+s.id]);for(const s of x)if(v)ticks['s-'+s.id]=true;else delete ticks['s-'+s.id];msg='';save()}
@@ -313,7 +330,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{const k=e.target.dataset?.tick;if(k){msg='';if(e.target.checked)ticks[k]=true;else delete ticks[k];save()}else if(e.target.id==='week')pick(e.target.value);
   else if(e.target.id==='restore-file'){const f=e.target.files[0];if(f&&f.size<2e6)f.text().then(check)}
   else if(e.target.id==='cook-day'){if(isDate(e.target.value))cook[wid]=e.target.value;else delete cook[wid];ls.set('cook',cook);msg='';draw()}
-  else if(e.target.dataset?.note){const n=e.target.dataset.note,v=e.target.value.trim();rate[n]={...rate[n],n:v};if(!v&&!rate[n].v&&!(rate[n].v===''&&shared[n]))delete rate[n];ls.set('rate',rate);document.getElementById('feedback')?.toggleAttribute('disabled',!allRated().length)}});
+  else if(e.target.dataset?.note){const n=e.target.dataset.note,v=e.target.value.trim();rate[n]={...rate[n],n:v};if(!v&&!rate[n].v&&!(rate[n].v===''&&shared[n]))delete rate[n];ls.set('rate',rate);document.getElementById('feedback')?.toggleAttribute('disabled',!allRated().length&&!missed().length)}});
 document.addEventListener('input',e=>{const k=e.target.dataset?.plan;if(!k)return;const v=e.target.value;
   plan[k]=k==='days'?Math.min(6,Math.max(1,Math.round(+v)||6)):k==='pm'?Math.min(6,Math.max(0,Math.round(+v)||0)):v;plan.pm=Math.min(plan.pm,plan.days);ls.set('plan',plan);$('#claude').href=claudeUrl();$('#p-text').textContent=prompt()});
 document.addEventListener('click',e=>{if(e.target.closest('#claude'))navigator.clipboard?.writeText(prompt()).catch(()=>{})});
@@ -323,7 +340,7 @@ document.addEventListener('submit',e=>{if(e.target.id!=='add')return;e.preventDe
 const local={doc:p=>({set:async d=>{localStorage.setItem(p,JSON.stringify(d))},onSnapshot(f){f({exists:true,metadata:{fromCache:false},data:()=>ls.get(p,{})});return()=>{}}})};
 async function load(){try{const d=await(await fetch('wochen.json',{cache:'no-cache'})).json();db=local;service=d.service||'';
   shared=await fetch('bewertungen.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(o=>Object.fromEntries(Object.entries(o||{}).filter(([,v])=>VAL.includes(v)))).catch(()=>shared);
-  weeks=d.weeks.sort((a,b)=>(b.nr||0)-(a.nr||0));if(!weeks.length)return empty('Noch keine Woche geplant','Die nächste Woche erscheint hier, sobald sie hochgeladen ist.');if(!W())pick(weeks[0].id);else draw()}
+  weeks=d.weeks.sort((a,b)=>(b.nr||0)-(a.nr||0));if(!weeks.length)return empty('Noch keine Woche geplant','Die nächste Woche erscheint hier, sobald sie hochgeladen ist.');if(!W())pick(current());else draw()}
   catch{if(!weeks.length)empty('Der Plan lässt sich gerade nicht laden','Prüfe die Internetverbindung und lade die Seite neu.')}}
 load();let last=Date.now();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-last>600000){last=Date.now();load()}});
 navigator.serviceWorker?.register('sw.js').catch(()=>{});
